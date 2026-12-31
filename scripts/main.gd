@@ -203,6 +203,16 @@ func _build_hud(mode: String) -> void:
 	menu_button.pressed.connect(_show_menu)
 	row.add_child(menu_button)
 	_update_hud()
+	var help_label := Label.new()
+	help_label.text = "WASD MOVE   ·   SPACE ATTACK   ·   E SALVAGE / BUILD / BOARD   ·   ESC TITLE"
+	help_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	help_label.offset_top = -40
+	help_label.offset_bottom = -8
+	help_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	help_label.add_theme_font_size_override("font_size", 12)
+	help_label.add_theme_color_override("font_color", Color("#d4d0c3"))
+	help_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui_layer.add_child(help_label)
 
 func _update_hud() -> void:
 	if not GameState.has_live_character():

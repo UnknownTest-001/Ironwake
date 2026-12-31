@@ -21,6 +21,21 @@ Every new character is assigned one random origin. Origins are real places in th
 
 Origins should become mechanically distinct over time: different first contacts, local prices, nearby hazards, language exposure and route knowledge. They should not determine a player's permanent build.
 
+## Origin kits
+
+The starting kit is tied to the random origin and is stored on the character. The kit affects the first few decisions but does not lock a build.
+
+| Origin | Starting supplies |
+|---|---|
+| Greyhaven | 3 timber, 2 scrap, 3 food, 1 rope |
+| North Cut | 2 timber, 1 scrap, 4 food, 2 rope, 1 canvas |
+| Brackwater | 2 timber, 2 scrap, 2 food, 2 rope |
+| Harth Quay | 2 timber, 4 scrap, 2 food, 1 rope |
+| Saltstrand | 3 timber, 1 scrap, 3 food, 1 rope, 1 chart |
+| Cinder Bay | 4 timber, 2 scrap, 2 food, 1 rope, 2 coal |
+
+A new life receives a new random origin and that origin's kit. The kit is not copied from the previous character.
+
 ## Major regions
 
 - **Tern Coast:** populated coves, old quays, lighthouses, fishing villages and the most reliable coastal routes.

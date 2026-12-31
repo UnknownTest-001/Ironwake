@@ -22,3 +22,7 @@ This is a manual smoke-test list, not a claim that automated tests have already 
 15. `LanguageDB.lookup_word("tavren", "ta")` returns the Tavren ship entry.
 16. `GameState.learn_language_word("keldic", "dal")` records the word once and advances its language stage when thresholds are reached.
 17. The Sova writing sheet contains all 25 core syllabary signs.
+
+18. Confirm two consecutive fresh lives can start at different origin sites.
+19. Confirm each origin's starter inventory matches the origin kit table.
+20. Confirm the bottom HUD explains the current control set in both render modes.

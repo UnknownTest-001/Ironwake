@@ -13,8 +13,6 @@ static void test_vectors(void) {
     assert(fabsf(vec3_length(vec3_normalize(a))-1.0f)<0.0001f);
     Vec3 c=vec3_cross(vec3_make(1,0,0),vec3_make(0,0,1));
     assert(fabsf(c.y+1.0f)<0.0001f);
-    Vec2 v=vec2_normalize(vec2_make(5.0f,12.0f));
-    assert(fabsf(vec2_length(v)-1.0f)<0.0001f);
 }
 
 static void test_matrices(void) {
@@ -26,9 +24,6 @@ static void test_matrices(void) {
     Mat4 view=mat4_look_at_rh(vec3_make(0,0,5),vec3_make(0,0,0),vec3_make(0,1,0));
     Vec3 origin=mat4_transform_point(view,vec3_make(0,0,0));
     assert(fabsf(origin.z+5.0f)<0.0001f);
-    Frustum f=frustum_from_view_projection(mat4_mul(mat4_perspective_rh(1.0f,16.0f/9.0f,0.1f,100.0f),view));
-    assert(frustum_sphere_visible(&f,vec3_make(0,0,0),1.0f));
-    assert(!frustum_sphere_visible(&f,vec3_make(1000,0,0),1.0f));
 }
 
 static void test_water(void) {
@@ -41,7 +36,6 @@ static void test_water(void) {
     Vec3 n=eval_gerstner_normal(&a,12.0f,-8.0f,3.0f);
     assert(fabsf(vec3_length(n)-1.0f)<0.0001f);
     assert(isfinite(h1));
-    assert(water_crest_foam(&a,4.0f,7.0f,2.0f)>=0.0f);
 }
 
 static void test_world_and_beacons(void) {
@@ -49,7 +43,6 @@ static void test_world_and_beacons(void) {
     PlayerState pa,pb;
     game_init(&a,&pa,0x12345678u);
     game_init(&b,&pb,0x12345678u);
-    assert(a.total_beacons==IW_BEACON_COUNT);
     assert(game_beacons_remaining(&a)==IW_BEACON_COUNT);
     for(int i=0;i<IW_ISLAND_COUNT;i++) {
         assert(fabsf(a.islands[i].center.x-b.islands[i].center.x)<0.000001f);

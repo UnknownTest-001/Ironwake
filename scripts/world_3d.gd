@@ -1,6 +1,6 @@
 extends Node3D
 
-var player: Node3D
+var player: CharacterBody3D
 var camera: Camera3D
 var ship: Node3D
 var raider: Node3D
@@ -23,7 +23,7 @@ func _ready() -> void:
 	_build_player()
 	_build_raider()
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not GameState.has_live_character():
 		return
 	attack_timer = maxf(0.0, attack_timer - delta)
@@ -38,17 +38,28 @@ func _process(delta: float) -> void:
 		direction = direction.normalized()
 
 	var speed := 8.0 if aboard_ship else 5.4
-	player.position += direction * speed * delta
+	if aboard_ship:
+		player.velocity = direction * speed
+		player.velocity.y = 0.0
+	else:
+		player.velocity.x = direction.x * speed
+		player.velocity.z = direction.z * speed
+		if player.is_on_floor():
+			player.velocity.y = 0.0
+		else:
+			player.velocity.y -= 18.0 * delta
+	player.move_and_slide()
 	var movement_limit := 100.0 if aboard_ship else 17.0
 	player.position.x = clampf(player.position.x, -movement_limit, movement_limit)
 	player.position.z = clampf(player.position.z, -movement_limit, movement_limit)
 	if aboard_ship:
+		player.position.y = -0.05
 		ship.position.x = player.position.x + 1.4
 		ship.position.z = player.position.z + 1.0
 	camera.position = player.position + Vector3(0.0, 7.5, 11.0)
 	camera.look_at(player.position + Vector3(0.0, 1.0, 0.0), Vector3.UP)
 
-	if enemy_alive:
+	if enemy_alive and not aboard_ship:
 		var delta_to_player := player.position - raider.position
 		if delta_to_player.length() < 15.0 and delta_to_player.length() > 1.4:
 			raider.position += delta_to_player.normalized() * 2.1 * delta
@@ -77,10 +88,17 @@ func _interact() -> void:
 	if aboard_ship:
 		if ship.position.distance_to(Vector3(14.0, -0.8, 7.0)) < 8.0:
 			aboard_ship = false
-			player.position = Vector3(16.0, 0.2, 7.0)
+			player.collision_layer = 1
+			player.collision_mask = 1
+			player.velocity = Vector3.ZERO
+			player.position = Vector3(16.0, 0.95, 7.0)
 		return
 	if player.position.distance_to(ship.position) < 4.0:
 		aboard_ship = true
+		player.collision_layer = 0
+		player.collision_mask = 0
+		player.velocity = Vector3.ZERO
+		player.position.y = -0.05
 		return
 	if crate_available and player.position.distance_to(crate_position) < 2.5:
 		crate_available = false

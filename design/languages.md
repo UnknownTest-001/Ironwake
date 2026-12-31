@@ -212,3 +212,67 @@ Learning sources include speakers, teachers, manuals, bilingual signs, work orde
 ## Writing and localization
 
 Player-authored records can include map notes, cargo lists, expedition journals, letters, contracts and machine diagrams. NPC dialogue should be stored by language ID and translation key, never hard-coded as a one-off English string. The 2D and 3D builds must use the same language database.
+
+
+## 6. Orthography, numerals and regional speech
+
+### Tavren — Common Quay alphabet
+Tavren is written left-to-right. Its 22 basic letters are:
+
+`a b d e f g h i k l m n o p r s t u v w y z`
+
+The digraph `sh` represents /ʃ/. Vowels are always written; doubled vowels are not phonemic in standard Tavren. A small raised dot may separate cargo codes from ordinary words on manifests.
+
+Starter numerals (base ten): `nul` 0, `an` 1, `du` 2, `tri` 3, `kar` 4, `pen` 5, `ses` 6, `set` 7, `ok` 8, `nav` 9, `des` 10. Compound numbers place tens before units.
+
+Punctuation: full stop for a completed statement; comma for a pause or list; a raised question stroke at the end of a direct question. Informal shipboard notes often omit punctuation but retain spacing.
+
+Regional forms:
+- **Greyhaven Dock Tavren:** clipped vowels and shortened commands.
+- **Registry Tavren:** conservative spelling used by port offices, courts and shipping companies.
+- **Outer-Coast Tavren:** retains older maritime words and local place names.
+
+### Keldic — Keld Notch script
+Keldic is written left-to-right. The standard script has 20 consonant bases and five vowel marks. A vowel mark is placed above, below or through a consonant base; standalone vowels use a short vertical carrier. The writing is angular because it was traditionally cut into timber, slate and brass tags.
+
+The 20 base signs correspond to /p b t d k g m n r l s sh v h f w y ch ng/ in the modern teaching chart. The common word divider is a centered dot. Proper names receive a short lead mark; measurements are written in numerals followed by a unit abbreviation.
+
+Regional forms:
+- **Upper Shelf Keldic:** preserves the final consonants in older words.
+- **Channel Keldic:** reduces unstressed vowels and uses many pilot abbreviations.
+- **Shipwright register:** dense compound nouns for frames, joints, rigging and repairs.
+
+### Sovan — Sova syllabary
+Sovan's everyday writing uses 25 common signs: five independent vowels plus a 5×4 set of consonant-vowel signs for /m n p t k/ combined with /a e i o u/. Other consonants and borrowed terms use extension marks added after the core sign.
+
+The syllabary is read left-to-right in ordinary writing. Public notices may be arranged vertically for display on narrow posts. A small trailing mark indicates a question; a double mark indicates a warning or urgent instruction.
+
+Regional forms:
+- **Market Sovan:** a quicker handwritten form with simplified loops.
+- **Outer-Island Sovan:** preserves older pronunciations and local fishing terms.
+- **Crew Sovan:** uses fixed short calls for sail handling, line work and emergency commands.
+
+### Darsen — Reed Hand
+Darsen uses a 27-letter cursive alphabet, written left-to-right. Long vowels are doubled. The writing developed for paper, reed tags and workshop ledgers, so many letters connect with a single continuous stroke. Numbers are decimal, but river measures and foundry weights retain local unit names.
+
+Regional forms:
+- **River Darsen:** standard pronunciation along the barge routes.
+- **Foundry Darsen:** technical terms for alloys, furnaces, tools and measurements.
+- **Inland Darsen:** slower speech and a larger set of agricultural and bridge-building terms.
+
+### Old Tavren — Ledger Hand
+Ledger Hand is a historical block script with 23 base signs, a word divider and a compact tally system. It was designed for engraving on durable materials and for rapid cargo accounting. Old Tavren documents are often difficult because they use obsolete abbreviations, local measures and legal formulae—not because the script is supernatural.
+
+## 7. Shared transcription policy
+
+The game stores language content using stable IDs and separates the written form from the English localization:
+
+- `language_id`: `tavren`, `keldic`, `sovan`, `darsen` or `old_tavren`.
+- `text_key`: a stable dialogue, inscription or document key.
+- `written_text`: native spelling or glyph sequence.
+- `transliteration`: readable Latin transcription.
+- `literal_translation`: close word-by-word gloss.
+- `localized_text`: fluent player-language rendering.
+- `confidence`: confirmed, probable, disputed or unknown.
+
+Do not replace native writing with decorative random symbols. Every sign shown in the world must map to a real character, syllable, abbreviation, number or known mark in the relevant script.

@@ -22,7 +22,7 @@ func _ready() -> void:
 	var index := int(spawn.get("site_index", 0))
 	player_position = Vector2(470 + (index % 3) * 28, 500 + int(index / 3) * 26)
 	enemy_position = Vector2(900 - (index % 2) * 35, 475)
-	ship_position = Vector2(1240, 610)
+	ship_position = Vector2(1120, 610)
 	player_sprite = Sprite2D.new()
 	player_sprite.texture = load(ATLAS_PATH)
 	player_sprite.region_enabled = true
@@ -56,7 +56,7 @@ func _process(delta: float) -> void:
 		player_position = ship_position
 	else:
 		player_position += direction * speed * delta
-		player_position.x = clampf(player_position.x, 34.0, 1566.0)
+		player_position.x = clampf(player_position.x, 34.0, 960.0)
 		player_position.y = clampf(player_position.y, 115.0, 860.0)
 	player_sprite.position = player_position
 
@@ -91,9 +91,11 @@ func _interact() -> void:
 	if not GameState.has_live_character():
 		return
 	if aboard_ship:
-		aboard_ship = false
+		if ship_position.distance_to(Vector2(1100, 580)) < 160.0:
+			aboard_ship = false
+			player_position = Vector2(950, 580)
 		return
-	if player_position.distance_to(ship_position) < 100.0:
+	if player_position.distance_to(ship_position) < 190.0:
 		aboard_ship = true
 		return
 	if crate_available and player_position.distance_to(CRATE_POS) < 92.0:

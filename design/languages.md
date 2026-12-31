@@ -155,6 +155,7 @@ The Sova syllabary has 25 common syllable signs (five vowels and twenty consonan
 **Grammar**
 - Object suffix: **-n**.
 - Location suffix: **-da**.
+- Directional suffix: **-ra** (toward).
 - Source/from suffix: **-ri**.
 - Present verb prefix: **a-**.
 - Past verb prefix: **d-**.
@@ -243,7 +244,7 @@ Regional forms:
 - **Shipwright register:** dense compound nouns for frames, joints, rigging and repairs.
 
 ### Sovan — Sova syllabary
-Sovan's everyday writing uses 25 common signs: five independent vowels plus a 5×4 set of consonant-vowel signs for /m n p t k/ combined with /a e i o u/. Other consonants and borrowed terms use extension marks added after the core sign.
+Sovan's everyday writing uses 25 core signs: five independent vowels plus twenty consonant-vowel signs formed by /m n p t/ combined with /a e i o u/. The velar series /k/ and other less common sounds use extension marks added after the core sign.
 
 The syllabary is read left-to-right in ordinary writing. Public notices may be arranged vertically for display on narrow posts. A small trailing mark indicates a question; a double mark indicates a warning or urgent instruction.
 
@@ -253,7 +254,7 @@ Regional forms:
 - **Crew Sovan:** uses fixed short calls for sail handling, line work and emergency commands.
 
 ### Darsen — Reed Hand
-Darsen uses a 27-letter cursive alphabet, written left-to-right. Long vowels are doubled. The writing developed for paper, reed tags and workshop ledgers, so many letters connect with a single continuous stroke. Numbers are decimal, but river measures and foundry weights retain local unit names.
+Darsen uses a 27-grapheme cursive alphabet, written left-to-right: a, b, d, e, f, g, h, i, j, k, l, m, n, ng, o, p, r, rr, s, sh, t, th, u, v, w, y, z. Long vowels are doubled. The writing developed for paper, reed tags and workshop ledgers, so many letters connect with a single continuous stroke. Numbers are decimal, but river measures and foundry weights retain local unit names.
 
 Regional forms:
 - **River Darsen:** standard pronunciation along the barge routes.

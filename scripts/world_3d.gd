@@ -39,8 +39,9 @@ func _process(delta: float) -> void:
 
 	var speed := 8.0 if aboard_ship else 5.4
 	player.position += direction * speed * delta
-	player.position.x = clampf(player.position.x, -23.0, 23.0)
-	player.position.z = clampf(player.position.z, -23.0, 23.0)
+	var movement_limit := 100.0 if aboard_ship else 17.0
+	player.position.x = clampf(player.position.x, -movement_limit, movement_limit)
+	player.position.z = clampf(player.position.z, -movement_limit, movement_limit)
 	if aboard_ship:
 		ship.position.x = player.position.x + 1.4
 		ship.position.z = player.position.z + 1.0
@@ -74,9 +75,11 @@ func _process(delta: float) -> void:
 
 func _interact() -> void:
 	if aboard_ship:
-		aboard_ship = false
+		if ship.position.distance_to(Vector3(14.0, -0.8, 7.0)) < 8.0:
+			aboard_ship = false
+			player.position = Vector3(16.0, 0.2, 7.0)
 		return
-	if player.position.distance_to(ship.position) < 3.2:
+	if player.position.distance_to(ship.position) < 4.0:
 		aboard_ship = true
 		return
 	if crate_available and player.position.distance_to(crate_position) < 2.5:
@@ -124,8 +127,8 @@ func _build_environment() -> void:
 func _build_island() -> void:
 	var island := MeshInstance3D.new()
 	var island_mesh := CylinderMesh.new()
-	island_mesh.top_radius = 28.0
-	island_mesh.bottom_radius = 31.0
+	island_mesh.top_radius = 20.0
+	island_mesh.bottom_radius = 23.0
 	island_mesh.height = 1.7
 	island.mesh = island_mesh
 	island.position.y = -0.85
@@ -136,7 +139,7 @@ func _build_island() -> void:
 	ground_body.position.y = -0.55
 	var ground_shape := CollisionShape3D.new()
 	var box_shape := BoxShape3D.new()
-	box_shape.size = Vector3(48.0, 1.1, 48.0)
+	box_shape.size = Vector3(34.0, 1.1, 34.0)
 	ground_shape.shape = box_shape
 	ground_body.add_child(ground_shape)
 	add_child(ground_body)
@@ -167,7 +170,7 @@ func _build_structures() -> void:
 
 func _build_ship() -> void:
 	ship = Node3D.new()
-	ship.position = Vector3(15.0, 0.0, 6.0)
+	ship.position = Vector3(19.0, -0.8, 8.0)
 	add_child(ship)
 	_add_box(ship, Vector3(0.0, 0.15, 0.0), Vector3(4.5, 0.7, 1.7), Color("#554437"))
 	_add_box(ship, Vector3(0.0, 0.75, 0.0), Vector3(2.6, 0.16, 1.2), Color("#927a59"))

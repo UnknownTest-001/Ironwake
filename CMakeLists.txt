@@ -24,7 +24,7 @@ if(IW_BUILD_WEB)
         "-sALLOW_MEMORY_GROWTH=1" "-sINITIAL_MEMORY=134217728" "-sMAXIMUM_MEMORY=1073741824"
         "-sNO_EXIT_RUNTIME=1" "-sINVOKE_RUN=0" "-sENVIRONMENT=web" "-sFILESYSTEM=0"
         "-sMODULARIZE=1" "-sEXPORT_NAME=CreateIronwakeModule"
-        "-sEXPORTED_FUNCTIONS=['_engine_init','_engine_update','_engine_step','_engine_render','_engine_shutdown','_engine_set_key','_engine_set_mouse','_engine_set_mode','_engine_copy_render_state','_engine_get_2d_framebuffer','_engine_get_render_state_size','_engine_get_score','_engine_get_beacons_remaining','_engine_get_heading','_engine_get_time_of_day','_engine_get_hull_integrity','_engine_get_albedo_texture','_engine_get_normal_texture','_engine_get_orm_texture','_engine_get_height_texture','_engine_get_environment_cubemap','_engine_get_procedural_texture_size','_engine_get_cubemap_face_size','_malloc','_free']"
+        "-sEXPORTED_FUNCTIONS=['_engine_init','_engine_update','_engine_step','_engine_render','_engine_shutdown','_engine_set_key','_engine_set_mouse','_engine_set_mode','_engine_copy_render_state','_engine_get_2d_framebuffer','_engine_get_render_state_size','_engine_get_score','_engine_get_beacons_remaining','_engine_get_heading','_engine_get_time_of_day','_engine_get_hull_integrity','_engine_get_speed','_engine_get_albedo_texture','_engine_get_normal_texture','_engine_get_orm_texture','_engine_get_height_texture','_engine_get_environment_cubemap','_engine_get_procedural_texture_size','_engine_get_cubemap_face_size','_malloc','_free']"
         "-sEXPORTED_RUNTIME_METHODS=['cwrap','ccall']"
     )
 endif()

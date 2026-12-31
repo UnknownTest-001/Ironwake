@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081923">
+  <meta name="description" content="Ironwake — a coastal exploration, sailing and engineering game. Choose 3D WebGPU or 2D navigation mode.">
+  <meta property="og:title" content="Ironwake">
+  <meta property="og:description" content="A sea that keeps moving. Coastal exploration, sailing and engineering in 2D and 3D.">
+  <meta property="og:image" content="/assets/thumbnail.png">
+  <link rel="icon" href="/assets/icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Ironwake — Coastal Exploration</title>
+</head>
+<body class="launcher">
+  <div class="grain"></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Ironwake home">
+      <img src="/assets/icon.png" alt="" width="42" height="42">
+      <span>IRONWAKE</span>
+    </a>
+    <div class="header-meta"><span class="live-dot"></span> COASTAL SIMULATION / BUILD 0.1</div>
+  </header>
+  <main class="landing">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">THE TERN COAST · OPEN WATER EXPEDITION</div>
+        <h1>A sea that<br><em>keeps moving.</em></h1>
+        <p>Take the helm, read the water, thread the islands and find the signal beacons scattered beyond the charted coast.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/3d/"><span class="button-icon">↗</span> LAUNCH 3D VOYAGE</a>
+          <a class="button button-quiet" href="/2d/">OPEN 2D NAVIGATION</a>
+        </div>
+        <div class="hero-footnote"><span>WASD / ARROWS</span><span>·</span><span>MOUSE LOOK</span><span>·</span><span>WEBGPU</span></div>
+      </div>
+      <div class="hero-art">
+        <img src="/assets/thumbnail.png" alt="A small sailing vessel moving through a dark blue coastal sea">
+        <div class="art-scan"></div>
+        <div class="art-caption"><span>FIELD LOG 001</span><span>OUTBOUND / 06:20</span></div>
+      </div>
+    </section>
+    <section class="mode-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">CHOOSE YOUR VIEW</span><h2>One world. Two ways to navigate.</h2></div>
+        <p>The same C simulation drives both modes. The 3D route uses WebGPU; the 2D route renders a fast top-down navigation display.</p>
+      </div>
+      <div class="mode-grid">
+        <a class="mode-card mode-card-3d" href="/3d/">
+          <div class="mode-top"><span class="mode-number">01</span><span class="mode-tag">WEBGPU / 3D</span></div>
+          <div class="mode-preview preview-3d"><div class="preview-horizon"></div><div class="preview-boat"></div><div class="preview-beacon"></div></div>
+          <div class="mode-info"><div><h3>Open-water voyage</h3><p>Third-person helm view · changing water · island passages</p></div><span class="mode-arrow">↗</span></div>
+        </a>
+        <a class="mode-card mode-card-2d" href="/2d/">
+          <div class="mode-top"><span class="mode-number">02</span><span class="mode-tag">CANVAS / 2D</span></div>
+          <div class="mode-preview preview-2d"><div class="radar-ring ring-a"></div><div class="radar-ring ring-b"></div><div class="radar-island island-a"></div><div class="radar-island island-b"></div><div class="radar-ship"></div><div class="radar-blip"></div></div>
+          <div class="mode-info"><div><h3>Chart-room view</h3><p>Top-down radar · route awareness · beacon locations</p></div><span class="mode-arrow">↗</span></div>
+        </a>
+      </div>
+    </section>
+    <section class="facts">
+      <div><span>01</span><strong>Read the sea</strong><small>Eight layered directional waves</small></div>
+      <div><span>02</span><strong>Keep your vessel</strong><small>Hull response, steering and drag</small></div>
+      <div><span>03</span><strong>Find the signals</strong><small>Ten beacons across a seeded coast</small></div>
+      <div><span>04</span><strong>Learn the route</strong><small>Procedural islands and open horizons</small></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>IRONWAKE © 2026</span><span>BUILT FOR OPEN WATER</span><span><a href="https://github.com/UnknownTest-001/Ironwake">SOURCE / BUILD</a></span></footer>
+</body>
+</html>

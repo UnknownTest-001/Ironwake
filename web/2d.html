@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#06151e">
+  <link rel="icon" href="/assets/icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Ironwake — 2D Navigation</title>
+</head>
+<body class="game-page game-page-2d">
+  <header class="game-topbar">
+    <a class="game-brand" href="/">IRONWAKE <span>/ CHART ROOM</span></a>
+    <div class="top-status"><span class="live-dot"></span> NAVIGATION ACTIVE</div>
+    <a class="back-link" href="/">EXIT TO LAUNCHER ↗</a>
+  </header>
+  <main class="radar-shell">
+    <div class="radar-title"><span>COASTAL NAVIGATION DISPLAY</span><span>RANGE / 1.5 NM</span></div>
+    <canvas id="radar-canvas" width="800" height="600" aria-label="Ironwake 2D top-down radar view"></canvas>
+    <div class="radar-legend"><span><i class="legend-ship"></i> VESSEL</span><span><i class="legend-island"></i> LAND MASS</span><span><i class="legend-beacon"></i> SIGNAL BEACON</span></div>
+  </main>
+  <section class="radar-hud">
+    <div><span class="hud-label">HULL</span><strong id="hull-value">100%</strong></div>
+    <div><span class="hud-label">HEADING</span><strong id="heading-value">000°</strong></div>
+    <div><span class="hud-label">BEACONS</span><strong><span id="score-value">0</span><small> / 10</small></strong></div>
+    <div><span class="hud-label">TIME</span><strong id="time-value">06:20</strong></div>
+  </section>
+  <div class="controls-hint radar-controls"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> STEER <span>·</span> <kbd>SPACE</kbd> THROTTLE <span>·</span> ARROW KEYS ALSO WORK</div>
+  <div id="status-message" class="status-message">Starting C/WASM navigation core…</div>
+  <script src="/game.js"></script>
+  <script type="module" src="/navigation.js"></script>
+</body>
+</html>

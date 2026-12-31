@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#06151e">
+  <link rel="icon" href="/assets/icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Ironwake — 3D Voyage</title>
+</head>
+<body class="game-page">
+  <canvas id="game-canvas" aria-label="Ironwake 3D ocean simulation"></canvas>
+  <div class="game-vignette"></div>
+  <header class="game-topbar">
+    <a class="game-brand" href="/">IRONWAKE <span>/ 3D VOYAGE</span></a>
+    <div class="top-status"><span class="live-dot"></span> OPEN WATER</div>
+    <a class="back-link" href="/">EXIT TO LAUNCHER ↗</a>
+  </header>
+  <section class="hud-panel hud-left">
+    <div class="hud-label">VESSEL STATUS</div>
+    <div class="hud-value" id="hull-value">100%</div>
+    <div class="meter"><i id="hull-meter"></i></div>
+    <div class="hud-small">HULL INTEGRITY</div>
+    <div class="hud-spacer"></div>
+    <div class="hud-label">SIGNALS COLLECTED</div>
+    <div class="hud-value"><span id="score-value">0</span><small> / 10</small></div>
+    <div class="hud-small">BEACONS REMAINING <span id="remaining-value">10</span></div>
+  </section>
+  <section class="hud-panel hud-right">
+    <div class="hud-label">HEADING</div>
+    <div class="compass" id="compass">N</div>
+    <div class="hud-small" id="heading-value">000°</div>
+    <div class="hud-divider"></div>
+    <div class="hud-label">SEA CONDITIONS</div>
+    <div class="hud-value" id="sea-state">MODERATE</div>
+    <div class="hud-small">WAVE ENERGY / LIVE</div>
+  </section>
+  <div class="center-reticle"><span></span><i></i></div>
+  <div class="game-bottom">
+    <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> STEER <span>·</span> <kbd>SPACE</kbd> THROTTLE <span>·</span> MOUSE LOOK</div>
+    <div class="bottom-readout"><span id="time-readout">06:20</span><span>·</span><span id="speed-readout">0.0 kn</span></div>
+  </div>
+  <div class="startup-overlay" id="startup-overlay">
+    <div class="startup-card">
+      <div class="eyebrow">IRONWAKE / FIELD SYSTEMS</div>
+      <h1>Preparing your<br><em>voyage.</em></h1>
+      <p id="startup-message">Requesting a WebGPU adapter and initializing the C simulation.</p>
+      <div class="startup-meter"><i id="startup-progress"></i></div>
+    </div>
+  </div>
+  <script src="/game.js"></script>
+  <script type="module" src="/renderer.js"></script>
+</body>
+</html>

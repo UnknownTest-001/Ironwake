@@ -1,0 +1,36 @@
+{
+  "id": "ironwake.coastal-atlas.v1",
+  "file": "coastal_atlas.png",
+  "width": 256,
+  "height": 256,
+  "columns": 8,
+  "rows": 8,
+  "cell_width": 32,
+  "cell_height": 32,
+  "origin": "top_left",
+  "rows_description": [
+    "traveler idle and directional poses",
+    "traveler action and work poses",
+    "hand tools and navigation equipment",
+    "cargo, crates, barrels, rope and supplies",
+    "dock fittings, hull pieces, mast, sail, anchor and small craft",
+    "coastal vegetation, driftwood, rock and building props",
+    "mechanical equipment, winches, gears, pumps and workshop objects",
+    "water, beach, gravel, grass, deck planks and stone terrain tiles"
+  ],
+  "prototype_cells": {
+    "traveler_front": [0, 0],
+    "hatchet": [0, 2],
+    "compass": [6, 2],
+    "crate": [0, 3],
+    "dock": [0, 4],
+    "tree": [1, 5],
+    "hand_winch": [0, 6],
+    "water_tile": [0, 7]
+  },
+  "notes": [
+    "The source sheet is a first-pass generated atlas and must be hand-cleaned before production.",
+    "Transparent pixels are retained. Cell coordinates are zero-based.",
+    "Use region-enabled Sprite2D or an AtlasTexture to sample cells."
+  ]
+}

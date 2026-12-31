@@ -106,7 +106,7 @@ cmake --build build-tests
 ctest --test-dir build-tests --output-on-failure
 ```
 
-The GitHub Actions workflow performs these checks and builds the Docker image on pushes to `main`.
+The GitHub Actions workflow compiles the complete shared C source set, runs vector/matrix/frustum, Gerstner, deterministic world/beacon and procedural texture tests, then builds the Emscripten Docker image on pushes to `main`.
 
 ## Deployment
 

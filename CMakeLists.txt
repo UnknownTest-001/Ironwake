@@ -1,0 +1,66 @@
+cmake_minimum_required(VERSION 3.24)
+project(Ironwake VERSION 0.1.0 LANGUAGES C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+option(IW_BUILD_WEB "Build the Emscripten WebAssembly module" OFF)
+option(IW_BUILD_NATIVE "Build native Windows executables" ON)
+option(IW_BUILD_TESTS "Build deterministic core tests" ON)
+set(WGPU_NATIVE_ROOT "" CACHE PATH "Root directory of the wgpu-native SDK")
+set(IW_CORE_SOURCES src/math3d.c src/water.c src/procedural.c src/game.c src/mode_2d.c src/engine.c)
+set(IW_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
+
+if(IW_BUILD_WEB)
+    if(NOT EMSCRIPTEN)
+        message(FATAL_ERROR "IW_BUILD_WEB requires Emscripten. Configure with emcmake cmake.")
+    endif()
+    add_executable(ironwake_web src/main.c ${IW_CORE_SOURCES})
+    target_include_directories(ironwake_web PRIVATE "${IW_INCLUDE_DIR}")
+    target_compile_definitions(ironwake_web PRIVATE IW_WEB=1)
+    target_compile_options(ironwake_web PRIVATE -O3 -Wall -Wextra)
+    set_target_properties(ironwake_web PROPERTIES OUTPUT_NAME "game" SUFFIX ".js")
+    target_link_options(ironwake_web PRIVATE
+        "-O3" "--no-entry" "--use-port=emdawnwebgpu"
+        "-sALLOW_MEMORY_GROWTH=1" "-sINITIAL_MEMORY=134217728" "-sMAXIMUM_MEMORY=1073741824"
+        "-sNO_EXIT_RUNTIME=1" "-sINVOKE_RUN=0" "-sENVIRONMENT=web" "-sFILESYSTEM=0"
+        "-sMODULARIZE=1" "-sEXPORT_NAME=CreateIronwakeModule"
+        "-sEXPORTED_FUNCTIONS=['_engine_init','_engine_update','_engine_step','_engine_render','_engine_shutdown','_engine_set_key','_engine_set_mouse','_engine_set_mode','_engine_copy_render_state','_engine_get_2d_framebuffer','_engine_get_render_state_size','_engine_get_score','_engine_get_beacons_remaining','_engine_get_heading','_engine_get_time_of_day','_engine_get_hull_integrity','_malloc','_free']"
+        "-sEXPORTED_RUNTIME_METHODS=['cwrap','ccall']"
+    )
+endif()
+
+if(IW_BUILD_NATIVE)
+    if(NOT WIN32)
+        message(FATAL_ERROR "The native WebGPU renderer currently targets Windows. Use -DIW_BUILD_NATIVE=OFF on non-Windows hosts.")
+    endif()
+    enable_language(RC)
+    find_package(SDL2 CONFIG REQUIRED)
+    find_path(WGPU_INCLUDE_DIR NAMES webgpu/webgpu.h webgpu.h HINTS "${WGPU_NATIVE_ROOT}/include" "${WGPU_NATIVE_ROOT}" REQUIRED)
+    find_library(WGPU_NATIVE_LIBRARY NAMES wgpu_native wgpu-native HINTS "${WGPU_NATIVE_ROOT}/lib" "${WGPU_NATIVE_ROOT}/lib64" REQUIRED)
+
+    add_executable(game WIN32 src/main.c src/renderer.c ${IW_CORE_SOURCES} src/app.rc)
+    target_include_directories(game PRIVATE "${IW_INCLUDE_DIR}" "${WGPU_INCLUDE_DIR}")
+    target_link_libraries(game PRIVATE SDL2::SDL2 SDL2::SDL2main "${WGPU_NATIVE_LIBRARY}")
+    target_compile_definitions(game PRIVATE IW_NATIVE_WGPU=1)
+    if(MSVC)
+        target_compile_options(game PRIVATE /W4 /permissive-)
+    endif()
+
+    add_executable(game_2d WIN32 src/main.c ${IW_CORE_SOURCES} src/app.rc)
+    target_include_directories(game_2d PRIVATE "${IW_INCLUDE_DIR}")
+    target_link_libraries(game_2d PRIVATE SDL2::SDL2 SDL2::SDL2main)
+    target_compile_definitions(game_2d PRIVATE IW_MODE_2D=1)
+    if(MSVC)
+        target_compile_options(game_2d PRIVATE /W4 /permissive-)
+    endif()
+endif()
+
+if(IW_BUILD_TESTS AND NOT EMSCRIPTEN)
+    enable_testing()
+    add_executable(ironwake_core_tests tests/test_core.c src/math3d.c src/water.c)
+    target_include_directories(ironwake_core_tests PRIVATE "${IW_INCLUDE_DIR}")
+    if(NOT MSVC)
+        target_link_libraries(ironwake_core_tests PRIVATE m)
+    endif()
+    add_test(NAME ironwake_core_tests COMMAND ironwake_core_tests)
+endif()

@@ -382,8 +382,9 @@ async function boot3D(){
       observer.disconnect();module._engine_shutdown();module._free(statePtr);device.destroy();
     },{once:true});
   }catch(error){
-    console.error(error);
-    fail(error?.message||"The 3D game could not start.");
+    console.error("[Ironwake WebGPU]",error);
+    progress(96,"WebGPU unavailable or failed; starting WebGL 2 compatibility renderer.");
+    await import("/webgl2-fallback.js");
   }
 }
 boot3D();

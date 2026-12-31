@@ -146,7 +146,7 @@ The Sova syllabary has 25 common syllable signs (five vowels and twenty consonan
 
 **Role:** Inland river towns, foundries, bridge crews and barge routes.
 
-**Sound:** Five vowels with length contrast; long vowels are doubled in ordinary spelling. Consonants /p b t d k g m n f v s z sh h l r/. **rr** is a rolled sound.
+**Sound:** Five vowels with length contrast; long vowels are doubled in ordinary spelling. Consonants /p b t d k g m n f v s z sh h l r w y j th ng rr/. **rr** is a rolled sound.
 
 **Order:** Subject–Object–Verb (SOV).
 

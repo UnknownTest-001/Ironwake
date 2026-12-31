@@ -242,7 +242,7 @@ async function boot3D(){
       label:"Instanced rock and signal beacon PBR",layout:"auto",
       vertex:{module:pbrShader,entryPoint:"vs_main",buffers:vertexLayouts},
       fragment:{module:pbrShader,entryPoint:"fs_main",targets:[{format}]},
-      primitive:{topology:"triangle-list",cullMode:"back",frontFace:"ccw"},
+      primitive:{topology:"triangle-list",cullMode:"none",frontFace:"ccw"},
       depthStencil:{format:"depth32float",depthWriteEnabled:true,depthCompare:"less"}
     });
     const shadowPipeline=device.createRenderPipeline({
@@ -273,6 +273,10 @@ async function boot3D(){
     const shadowBind=device.createBindGroup({
       layout:shadowPipeline.getBindGroupLayout(0),
       entries:[{binding:0,resource:{buffer:shadowUniform}}]
+    });
+    const pbrSceneBind=device.createBindGroup({
+      layout:pbrPipeline.getBindGroupLayout(0),
+      entries:[{binding:0,resource:{buffer:sceneUniform}}]
     });
 
     const sphere=meshSphere(18,12),cube=meshCube();
@@ -364,7 +368,7 @@ async function boot3D(){
         depthStencilAttachment:{view:depthView,depthClearValue:1.0,depthLoadOp:"clear",depthStoreOp:"store"}
       });
       objectsPass.setPipeline(pbrPipeline);
-      objectsPass.setBindGroup(0,device.createBindGroup({layout:pbrPipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:sceneUniform}}]}));
+      objectsPass.setBindGroup(0,pbrSceneBind);
       objectsPass.setBindGroup(1,materialGroup);
       drawInstances(objectsPass,sphereVertex,sphereIndex,sphereCount,0,24);
       drawInstances(objectsPass,cubeVertex,cubeIndex,cubeCount,24,10);

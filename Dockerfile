@@ -1,5 +1,6 @@
 FROM emscripten/emsdk:4.0.10 AS wasm-build
-RUN apt-get update && apt-get install -y --no-install-recommends cmake ninja-build python3 python3-pil fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pip python3 python3-pil fonts-dejavu-core ninja-build && rm -rf /var/lib/apt/lists/*
+RUN python3 -m pip install --no-cache-dir cmake==3.31.6
 WORKDIR /workspace
 COPY . .
 RUN python3 scripts/generate_assets.py

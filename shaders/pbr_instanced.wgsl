@@ -71,7 +71,7 @@ fn pcf_shadow(shadow_position: vec4<f32>,normal: vec3<f32>,light: vec3<f32>) -> 
     var visible=0.0;
     for(var y=-2;y<=2;y+=1){for(var x=-2;x<=2;x+=1){
         let coord=clamp(uv+vec2<f32>(f32(x),f32(y))*texel,vec2<f32>(0.0),vec2<f32>(1.0));
-        let stored=textureLoad(shadow_map,vec2<i32>(coord*vec2<f32>(dimensions)),0);
+        let stored=textureLoad(shadow_map,min(vec2<i32>(coord*vec2<f32>(dimensions)),vec2<i32>(dimensions)-vec2<i32>(1)),0);
         visible += select(0.0,1.0,ndc.z-bias<=stored);
     }}
     return visible/25.0;
@@ -96,7 +96,8 @@ fn parallax_uv(uv_in: vec2<f32>,view_tangent: vec3<f32>) -> vec2<f32> {
 fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
     let n0=normalize(input.world_normal);
     let view=normalize(scene.camera_position.xyz-input.world_position);
-    let tangent=normalize(cross(vec3<f32>(0.0,1.0,0.0001),n0));
+    let reference=select(vec3<f32>(0.0,1.0,0.0),vec3<f32>(0.0,0.0,1.0),abs(n0.y)>0.95);
+    let tangent=normalize(cross(reference,n0));
     let bitangent=normalize(cross(n0,tangent));
     let view_tangent=vec3<f32>(dot(view,tangent),dot(view,bitangent),dot(view,n0));
     let uv=parallax_uv(input.uv,view_tangent);

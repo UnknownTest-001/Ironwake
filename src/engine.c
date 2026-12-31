@@ -139,6 +139,13 @@ float engine_get_hull_integrity(void) { return player_state.hull_integrity; }
 PlayerState *engine_player(void) { return &player_state; }
 GameState *engine_game(void) { return &game_state; }
 const GameConfig *engine_config(void) { return &config; }
+uint8_t *engine_get_albedo_texture(void) { return procedural_assets.albedo_rgba8; }
+uint8_t *engine_get_normal_texture(void) { return procedural_assets.normal_rgba8; }
+uint8_t *engine_get_orm_texture(void) { return procedural_assets.orm_rgba8; }
+uint8_t *engine_get_height_texture(void) { return procedural_assets.height_rgba8; }
+uint16_t *engine_get_environment_cubemap(void) { return procedural_assets.environment_rgba16f; }
+int engine_get_procedural_texture_size(void) { return procedural_assets.texture_size; }
+int engine_get_cubemap_face_size(void) { return procedural_assets.cubemap_face_size; }
 
 void engine_shutdown(void) {
 #if !defined(IW_WEB) && !defined(IW_MODE_2D)

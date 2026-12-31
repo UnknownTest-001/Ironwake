@@ -90,7 +90,7 @@ These groups are not mutually intelligible by default. Tavren is widespread beca
 
 | Word | Meaning | Word | Meaning |
 |---|---|---|---|
-| nar | ship | vaal | water |
+| dal | ship | vaal | water |
 | dren | harbor | tarn | timber |
 | karn | iron | selk | wind |
 | kir | see | vok | build |
@@ -192,7 +192,7 @@ The Reed Hand is a connected left-to-right alphabet used on paper, timber tags a
 
 **Starter words:** **nav** ship, **mar** sea, **tor** port, **len** land, **vent** wind, **nur** water, **dor** wood, **fer** iron, **sel** sail, **ren** see, **dar** go, **var** build and **kel** repair.
 
-**Valid example:** `Ma-a nav ren-et.` — I saw the ship. The case-marked subject and object precede the verb.
+**Valid example:** `Ma-a nav ren-et.` — I saw the ship. The subject carries **-a**; the subject and object precede the verb.
 
 Old Tavren appears in:
 - Harbor toll tables.

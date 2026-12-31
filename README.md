@@ -43,7 +43,7 @@ No external services or Cloudflare account are required for the local prototype.
 ## Repository map
 
 - `design/` — game, world, systems, language and art specifications.
-- `scripts/` — shared character/save state and 2D/3D prototype worlds.
+- `scripts/` — shared character/save state, language database and 2D/3D prototype worlds.\n- `data/languages/` — machine-readable dictionaries and grammar definitions.
 - `scenes/` — Godot entry scene.
 - `assets/2d/` — sprite and writing atlases.
 - `assets/3d/` — 3D asset standards and blockout notes.

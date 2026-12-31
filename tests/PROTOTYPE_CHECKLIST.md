@@ -17,3 +17,8 @@ Run the project in Godot 4.x and check:
 13. Switching between 2D and 3D while a life is alive preserves the same character and inventory.
 
 This is a manual smoke-test list, not a claim that automated tests have already run.
+
+14. The language database loads all five definitions from `data/languages/manifest.json`.
+15. `LanguageDB.lookup_word("tavren", "ta")` returns the Tavren ship entry.
+16. `GameState.learn_language_word("keldic", "dal")` records the word once and advances its language stage when thresholds are reached.
+17. The Sova writing sheet contains all 25 core syllabary signs.

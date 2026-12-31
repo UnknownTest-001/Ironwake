@@ -1,58 +1,54 @@
 # Development Roadmap
 
-## Phase 1 — Coastal Outpost (current)
+## Phase 1 — C/WASM foundation (current)
 
-- Godot project and shared character state.
-- 2D and 3D render paths.
-- Randomized starting origin.
-- Character-level permadeath and local archive.
-- Basic movement, scavenger combat and salvage.
-- Workbench and hand-cranked winch recipe.
-- Boardable prototype skiff.
-- First sprite atlas and art standards.
+- C11 vector/matrix math and shared engine API.
+- Deterministic seed-based world generation.
+- Eight Gerstner water components.
+- Vessel throttle, steering, drag and four-point buoyancy response.
+- Island collision and hull integrity.
+- Ten signal beacons and collection state.
+- C-generated albedo, normal, ORM, height and HDR environment maps.
+- C 2D RGBA framebuffer.
+- WebGPU 3D browser view with instanced islands/beacons and directional PCF shadows.
+- Docker/Nginx Railway deployment and Windows build/installer scripts.
 
-## Phase 2 — Reliable local gameplay
+## Phase 2 — Complete 3D render graph
 
-- Replace placeholder movement with character controllers and proper collision.
-- Add combat states, stamina, attack recovery and weapon data.
-- Build a functional inventory, equipment and journal interface.
-- Add interaction prompts and contextual tooltips.
-- Add shoreline collision, swimming and basic injury rules.
-- Add 2D animation strips and 3D character rigs.
-- Add automated scene and save smoke tests.
+- Move the browser and native 3D backends onto the same pass structure.
+- Render HDR scene color and linear depth.
+- Add a normal target for SSAO.
+- Assemble SSAO and bilateral filtering.
+- Assemble bright-pass extraction and multi-level Dual-Kawase bloom.
+- Assemble depth-of-field and final ACES tone mapping.
+- Add proper mip chains for the environment and material textures.
+- Add GPU frustum culling and LOD for distant islands.
 
-## Phase 3 — Sailing
+## Phase 3 — Better navigation and survival
 
-- Add vessel data resources and several ship hulls.
-- Implement wind, sail trim, rudder, current, draft and buoyancy approximations.
-- Add anchor, docking, repair and cargo handling.
-- Add chart, compass, sounding and weather UI.
-- Create first connected island route.
+- Add compass bearing, speed units and distance-to-beacon.
+- Add tide/current model and local wind direction.
+- Add changing weather fronts and visibility.
+- Add hull leak simulation, repair actions and repair materials.
+- Add fuel and stores for longer voyages.
+- Add chart markers and a simple navigation log.
 
-## Phase 4 — Engineering
+## Phase 4 — Vessel and world content
 
-- Add component placement, snapping, connections and machine graphs.
-- Implement shaft, belt, gear, pulley, crank and rope transmission.
-- Add power, load, wear, fuel and repair systems.
-- Add winch, pump, wind pump, saw bench and cargo lift.
-- Persist machine assemblies and make both 2D/3D presentations read the same data.
+- Add multiple hull profiles with different mass, draft and handling.
+- Add mooring, anchoring, docking and beaching.
+- Add authored island silhouettes, cliffs, reefs and safe passages.
+- Add seabirds, drifting debris and other non-combat environmental encounters.
+- Add a workshop and practical shipboard machines as optional expansion systems.
 
-## Phase 5 — Living coast
+## Phase 5 — Cross-platform release
 
-- Expand the six origin ports into a connected regional world.
-- Add NPC schedules, trade, work orders, rumor networks and local reputation.
-- Add salvage claims, wreck sites, caves, old industrial works and survey challenges.
-- Add the language-learning and document-translation system.
-- Add player expeditions and crew roles.
-
-## Phase 6 — Shared world
-
-- Server-authoritative character and permadeath records.
-- Persistent ships, ports, player workshops and market state.
-- Crew invitations, trading, claims and cooperative construction.
-- Anti-cheat and disconnect-safe voyage persistence.
-- 2D/3D mode compatibility tests for shared data.
+- Validate native builds on Windows x64 with SDL2 and wgpu-native.
+- Produce and test the Inno Setup installer.
+- Add controller support and accessibility settings.
+- Add performance presets and dynamic resolution.
+- Test both 2D and 3D modes on supported browsers and Windows hardware.
 
 ## Release gate
 
-Do not call a phase complete because its UI exists. It is complete only when the player can use the feature, its state saves, its edge cases are handled and the equivalent mode has been checked.
+A phase is complete only when its systems compile, are playable, save their relevant state, and have automated or repeatable validation. A file existing in the repository is not the same as a feature being fully integrated.

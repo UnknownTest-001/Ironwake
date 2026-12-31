@@ -1,92 +1,74 @@
-# Core Systems
+# Core Ocean and Vessel Systems
 
-## Permadeath and character continuity
+## World simulation
 
-Ironwake uses character-level permadeath.
+The game is an open-water navigation and survival experience. A seeded world contains a continuous ocean region, procedurally positioned rocky islands and ten signal beacons. The same simulation state is consumed by the browser 3D renderer, browser 2D navigation view and native Windows builds.
 
-- A character has one life. When health reaches zero, the character record is marked dead and moved into the permanent voyage archive.
-- A dead record cannot be restored, revived or loaded as an active character.
-- The player may begin a new life after the archive screen. That survivor receives a new random origin and a new starter kit.
-- The world and discovered geography should persist independently of the individual character wherever the game mode supports persistent worlds.
-- A death record stores the character ID, origin, cause, time, inventory snapshot and notable achievements.
-- The interface must communicate risk before the player commits to dangerous activities. Permadeath should be severe but understandable, not hidden behind ambiguous UI.
+The simulation is deterministic for a given world seed:
+- Island centers, radii, peak heights and coast irregularity are generated from a seeded random stream.
+- Beacon positions are tested against island clearances before being accepted.
+- Water wave parameters are generated from the same seed.
+- Character or vessel state advances using a fixed-step-friendly update with a clamped delta time.
 
-The local prototype stores one active life and an archive in a JSON save. It does not yet implement server-authoritative multiplayer or anti-cheat protection.
+## Vessel handling
 
-## Combat
+The vessel is moved by throttle and heading:
+- Forward and reverse input changes throttle.
+- Throttle eases toward a target speed, rather than snapping instantly.
+- Water and air resistance reduce velocity over time.
+- Turning response scales with speed and throttle.
+- The vessel's heading drives its movement direction.
+- Mouse movement adjusts the 3D camera independently from the vessel heading.
 
-Combat is deliberate and grounded. Readability matters more than flashy effects.
+The C simulation samples four points around the hull:
+- Bow.
+- Stern.
+- Port side.
+- Starboard side.
 
-- Weapons have reach, weight, recovery, stamina cost and handling characteristics.
-- Attacks have commitment; blocking, dodging, spacing and terrain matter.
-- Armor is equipment with weight and coverage trade-offs, not a numerical fantasy tier.
-- Injuries can affect movement or handling in later milestones, but should never create an untelegraphed instant failure.
-- Hostile encounters include clear escape opportunities. The goal is tense decision-making, not unavoidable damage.
+The difference between those wave heights drives vessel pitch and roll. The visible vessel mesh receives those same pitch and roll values so the 3D representation follows the physics state.
 
-Prototype combat currently uses a simple close-range attack and a single dockside scavenger. It is a systems placeholder.
+## Water
 
-## Sailing and navigation
+The water surface is a layered directional Gerstner model with eight wave components. Each layer has a direction, wavelength, amplitude, phase speed and steepness.
 
-Ships are working vehicles rather than cosmetic fast travel.
+The CPU implementation supplies:
+- Height evaluation.
+- Surface displacement.
+- Analytic normal approximation.
+- Crest foam estimate.
 
-A ship is assembled from:
-- Hull and internal structure.
-- Mast, rigging and sail plan.
-- Rudder and steering.
-- Anchors, mooring lines and deck fittings.
-- Storage, repair supplies and navigation instruments.
-- Optional powered equipment for later ship classes.
+The WGSL water pass uses the same wave family and augments it with micro-ripple noise, sky reflection, Fresnel weighting, depth absorption and foam shading.
 
-Future sailing simulation should model wind direction, sail trim, current, hull damage, draft, cargo mass, visibility and crew labor. The first prototype only proves boarding and basic movement.
+## Islands and collision
 
-## Engineering and machines
+The world contains 24 procedural island bodies. Their coast radius varies by angle and their height profile is shaped by a smooth falloff. Vessel-to-island contact applies a distance-based push-out, reduces speed and damages hull integrity.
 
-Machines are physical assemblies with readable inputs and outputs. A machine should be understandable by following its power path.
+The browser 3D shader also evaluates the same island data for the distant coastal silhouette. Instanced low-poly island geometry is rendered above the ocean with procedural material maps, image-based environment lighting and a directional shadow map.
 
-**Power source → transmission → work head → control and safety.**
+## Signal beacons
 
-Power sources include human effort, wind, flowing water and steam. Transmission includes shafts, belts, chains, gears, pulleys and rope. Work heads include pumps, winches, saws, presses, lifts and workshop tools.
+Ten signal beacons are distributed over navigable water. Each has a world position, phase, active state and collected state.
 
-Each machine has:
-- A bill of materials.
-- A footprint and placement requirement.
-- Power input and output.
-- Speed, torque or throughput.
-- Wear, maintenance and failure conditions.
-- A clear use case in the world.
+A beacon is collected when the vessel enters its collection radius. Collection:
+- Increments score.
+- Updates the remaining beacon count.
+- Changes the signal state in the shared C simulation.
+- Removes the beacon from the subsequent 2D and 3D render state.
 
-First recipe: **hand-cranked winch**. Prototype cost: 2 timber + 2 scrap. It demonstrates the material and recipe loop. Later versions should require a crank, axle, bearings, drum, ratchet, rope and anchor frame as separate components.
+Beacons are navigation objectives, not combat rewards.
 
-## Resources and crafting
+## Survival and hull integrity
 
-Initial resource categories:
-- Timber: planks, beams, poles and salvage wood.
-- Scrap: reusable iron, fasteners and damaged fittings.
-- Rope: line, cable and rigging.
-- Cloth: sailcloth, canvas, bandages and covers.
-- Food and fresh water: expedition supplies.
-- Fuel: charcoal and coal for powered equipment.
-- Stone and lime: foundations, repairs and construction.
+Hull integrity is reduced by island collisions. It is exposed to both browser modes and native UI. Later survival systems should add water ingress, repair materials, exposure, fuel, stores, visibility and weather preparation.
 
-Crafting should not turn arbitrary ingredients into unexplained outputs. Recipes represent plausible assembly processes and can be learned from plans, workers, manuals and observation.
+Warnings must be understandable and tied to observable world conditions. Avoid hidden random damage and avoid forcing players to constantly manage meters when no meaningful decision is involved.
 
-## Survival
+## 2D and 3D parity
 
-Survival pressure comes from exposure, fatigue, food, water, injuries, weather and equipment condition. These systems should create preparation decisions, not constant meter babysitting. The prototype currently includes health only; other survival needs are planned.
+The C simulation owns world state, vessel movement, islands, waves and beacon collection. Each presentation reads that shared state:
+- 3D: WebGPU / WGSL, perspective camera, instanced island and beacon geometry, PBR material maps and shadow pass.
+- 2D: C-generated 800×600 RGBA navigation framebuffer displayed through Canvas.
+- Native Windows: SDL2 host with a wgpu-native 3D path and SDL2 texture-based 2D path.
 
-## Progression
-
-Progression is practical knowledge rather than supernatural ability trees:
-- Tool handling and weapon practice.
-- Navigation and chart reading.
-- Ship handling and repair.
-- Materials knowledge and salvage appraisal.
-- Mechanical design and machine operation.
-- Regional knowledge and languages.
-- Negotiation, trade and reputation.
-
-The player improves through practice, teachers, plans, field notes and successful expeditions.
-
-## Multiplayer direction
-
-Future shared-world play should support crews, shared ship ownership, trade, salvage claims, cooperative construction and contested routes. The first milestone is intentionally single-player so the character, world and machine systems can be proven before networking is added.
+A feature is not considered complete until it uses the shared state and both modes provide a useful presentation of it.

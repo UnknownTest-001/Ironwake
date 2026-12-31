@@ -8,14 +8,18 @@
 #include "renderer.h"
 #endif
 static GameConfig cfg;static GameTime clock_state;static InputState input_state;static PlayerState player_state;static GameState game_state;static ProceduralAssets assets;
-void engine_init(void){memset(&cfg,0,sizeof(cfg));memset(&clock_state,0,sizeof(clock_state));memset(&input_state,0,sizeof(input_state));uint32_t seed=(uint32_t)time(NULL)^0x91e10da5u;cfg.world_seed=seed;cfg.viewport_width=1600;cfg.viewport_height=900;cfg.mode=GAME_MODE_3D;cfg.enable_hdr=true;cfg.enable_postprocess=true;procedural_generate(&assets,seed);game_init(&game_state,&player_state,seed);mode_2d_init();}
+void engine_init(void){memset(&cfg,0,sizeof(cfg));memset(&clock_state,0,sizeof(clock_state));memset(&input_state,0,sizeof(input_state));uint32_t seed=(uint32_t)time(NULL)^0x91e10da5u;cfg.world_seed=seed;cfg.viewport_width=1600;cfg.viewport_height=900;#ifdef IW_MODE_2D
+cfg.mode=GAME_MODE_2D;
+#else
+cfg.mode=GAME_MODE_3D;
+#endifcfg.enable_hdr=true;cfg.enable_postprocess=true;procedural_generate(&assets,seed);game_init(&game_state,&player_state,seed);mode_2d_init();}
 void engine_update(float dt){dt=math3d_clampf(dt,0,.05f);clock_state.delta_seconds=dt;clock_state.total_seconds+=dt;clock_state.frame_index++;game_update(&game_state,&player_state,&input_state,dt,clock_state.total_seconds);input_state.mouse_dx=0;input_state.mouse_dy=0;}
 void engine_render(void){
     if(cfg.mode==GAME_MODE_2D){
         mode_2d_render(&game_state,&player_state,clock_state.total_seconds);
         return;
     }
-#ifndef IW_WEB
+#if !defined(IW_WEB) && !defined(IW_MODE_2D)
     renderer_render(&game_state,&player_state,&clock_state,&assets);
 #endif
 }
@@ -27,7 +31,7 @@ void engine_copy_render_state(float *o,int n){if(!o||n<IW_RENDER_STATE_FLOATS)re
 uint8_t *engine_get_2d_framebuffer(void){return mode_2d_framebuffer();}
 int engine_get_render_state_size(void){return IW_RENDER_STATE_FLOATS;}int engine_get_score(void){return player_state.score;}int engine_get_beacons_remaining(void){return game_beacons_remaining(&game_state);}float engine_get_heading(void){return player_state.heading;}float engine_get_time_of_day(void){return game_state.time_of_day;}float engine_get_hull_integrity(void){return player_state.hull_integrity;}PlayerState *engine_player(void){return &player_state;}GameState *engine_game(void){return &game_state;}const GameConfig *engine_config(void){return &cfg;}
 void engine_shutdown(void){
-#ifndef IW_WEB
+#if !defined(IW_WEB) && !defined(IW_MODE_2D)
 renderer_shutdown();
 #endif
 procedural_free(&assets);mode_2d_shutdown();}

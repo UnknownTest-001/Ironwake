@@ -184,7 +184,7 @@ func _build_ship() -> void:
 
 func _build_player() -> void:
 	player = Node3D.new()
-	player.position = Vector3(-5.0, 0.2, 0.0)
+	var site_index := int(GameState.active_character.get("spawn", {}).get("site_index", 0))\n\tplayer.position = Vector3(-5.0 + float(site_index % 3) * 3.0, 0.2, -4.0 + float(site_index / 3) * 5.0)
 	add_child(player)
 	var body := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()

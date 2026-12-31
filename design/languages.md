@@ -71,7 +71,7 @@ These groups are not mutually intelligible by default. Tavren is widespread beca
 
 **Role:** Northern Shelf language used by coastal villages, pilots, timber crews and shipwright families.
 
-**Sound:** Five vowels /a e i o u/. Consonants /k g t d p b m n r l s sh v h/. Clusters such as **sk**, **kr** and **nd** are common. Stress usually falls on the final syllable.
+**Sound:** Five vowels /a e i o u/. Consonants /p b t d k g m n r l s sh v h f w y ch ng z/. Clusters such as **sk**, **kr** and **nd** are common. Stress usually falls on the final syllable.
 
 **Order:** Subject–Object–Verb (SOV).
 
@@ -140,7 +140,7 @@ The Keld Notch script is written left-to-right. It has 20 consonant bases and fi
 - `Sa sai tu kesa.` — You will sail to the harbor.
 - `Ne ri me ai nema.` — He/she is not looking at the ship.
 
-The Sova syllabary has 25 common syllable signs (five vowels and twenty consonant-vowel signs). Names and foreign words can be spelled with a small set of sound marks. Everyday writing is horizontal; ceremonial and public harbor inscriptions may be stacked vertically.
+The Sova syllabary has 25 common syllable signs (five vowels and twenty consonant-vowel signs): the five vowel signs plus ma/me/mi/mo/mu, na/ne/ni/no/nu, pa/pe/pi/po/pu and ta/te/ti/to/tu. The remaining velar series is written with an extension mark in the first teaching chart. Names and foreign words can be spelled with a small set of sound marks. Everyday writing is horizontal; ceremonial and public harbor inscriptions may be stacked vertically.
 
 ## 4. Darsen
 
@@ -235,7 +235,7 @@ Regional forms:
 ### Keldic — Keld Notch script
 Keldic is written left-to-right. The standard script has 20 consonant bases and five vowel marks. A vowel mark is placed above, below or through a consonant base; standalone vowels use a short vertical carrier. The writing is angular because it was traditionally cut into timber, slate and brass tags.
 
-The 20 base signs correspond to /p b t d k g m n r l s sh v h f w y ch ng/ in the modern teaching chart. The common word divider is a centered dot. Proper names receive a short lead mark; measurements are written in numerals followed by a unit abbreviation.
+The 20 base signs correspond to /p b t d k g m n r l s sh v h f w y ch ng z/ in the modern teaching chart. The common word divider is a centered dot. Proper names receive a short lead mark; measurements are written in numerals followed by a unit abbreviation.
 
 Regional forms:
 - **Upper Shelf Keldic:** preserves the final consonants in older words.

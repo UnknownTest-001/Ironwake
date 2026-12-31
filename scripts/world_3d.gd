@@ -204,22 +204,30 @@ func _build_ship() -> void:
 	_add_box(ship, Vector3(0.9, 3.1, 0.0), Vector3(1.7, 2.8, 0.12), Color("#d5cbb4"))
 
 func _build_player() -> void:
-	player = Node3D.new()
-	var site_index := int(GameState.active_character.get("spawn", {}).get("site_index", 0))\n\tplayer.position = Vector3(-5.0 + float(site_index % 3) * 3.0, 0.2, -4.0 + float(site_index / 3) * 5.0)
+	player = CharacterBody3D.new()
+	var site_index := int(GameState.active_character.get("spawn", {}).get("site_index", 0))
+	player.position = Vector3(-5.0 + float(site_index % 3) * 3.0, 0.95, -4.0 + float(site_index / 3) * 5.0)
+	var body_collision := CollisionShape3D.new()
+	var capsule_collision := CapsuleShape3D.new()
+	capsule_collision.radius = 0.42
+	capsule_collision.height = 1.8
+	body_collision.shape = capsule_collision
+	player.add_child(body_collision)
 	add_child(player)
+
 	var body := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()
 	capsule.radius = 0.42
 	capsule.height = 1.8
 	body.mesh = capsule
-	body.position.y = 0.9
 	body.material_override = _material(Color("#6a5144"))
 	player.add_child(body)
+
 	var head := MeshInstance3D.new()
 	var sphere := SphereMesh.new()
 	sphere.radius = 0.25
 	head.mesh = sphere
-	head.position = Vector3(0.0, 1.95, 0.0)
+	head.position = Vector3(0.0, 1.05, 0.0)
 	head.material_override = _material(Color("#b68e70"))
 	player.add_child(head)
 

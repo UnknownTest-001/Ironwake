@@ -142,6 +142,46 @@ fn surface_normal(xz: vec2<f32>, time: f32, scale: f32) -> vec3<f32> {
     let hz = gerstner_displacement(xz + vec2<f32>(0,epsilon), time, scale).y;
     return normalize(vec3<f32>(h0-hx, epsilon, h0-hz));
 }
+fn sd_box(p: vec3<f32>, b: vec3<f32>) -> f32 {
+    let q = abs(p) - b;
+    return length(max(q, vec3<f32>(0.0))) + min(max(q.x, max(q.y,q.z)),0.0);
+}
+fn boat_local(world_position: vec3<f32>) -> vec3<f32> {
+    let heading = scene.camera.x;
+    let forward = vec2<f32>(sin(heading), -cos(heading));
+    let right = vec2<f32>(forward.y, -forward.x);
+    let delta = world_position.xz - scene.boat.xz;
+    return vec3<f32>(dot(delta,right),world_position.y-(scene.boat.y+0.16),dot(delta,forward));
+}
+fn boat_distance(world_position: vec3<f32>) -> f32 {
+    let local = boat_local(world_position);
+    let hull = sd_box(local,vec3<f32>(1.95,0.42,5.15));
+    let deck = sd_box(local-vec3<f32>(0.0,0.42,0.0),vec3<f32>(1.48,0.12,3.85));
+    let mast = sd_box(local-vec3<f32>(0.0,3.0,-0.35),vec3<f32>(0.10,3.0,0.12));
+    let sail_y = local.y-3.05;
+    let sail_width = max(0.08,1.95*(1.0-(local.y-0.68)/4.95));
+    let sail = max(abs(local.x)-sail_width,max(abs(sail_y)-2.45,abs(local.z+0.42)-0.075));
+    let bow_rail = sd_box(local-vec3<f32>(0.0,0.72,4.55),vec3<f32>(1.5,0.07,0.10));
+    return min(min(hull,deck),min(min(mast,sail),bow_rail));
+}
+fn boat_normal(world_position: vec3<f32>) -> vec3<f32> {
+    let e = 0.035;
+    return normalize(vec3<f32>(
+        boat_distance(world_position+vec3<f32>(e,0,0))-boat_distance(world_position-vec3<f32>(e,0,0)),
+        boat_distance(world_position+vec3<f32>(0,e,0))-boat_distance(world_position-vec3<f32>(0,e,0)),
+        boat_distance(world_position+vec3<f32>(0,0,e))-boat_distance(world_position-vec3<f32>(0,0,e))
+    ));
+}
+fn boat_surface_color(world_position: vec3<f32>, normal: vec3<f32>, view: vec3<f32>, sun: vec3<f32>) -> vec3<f32> {
+    let local = boat_local(world_position);
+    var base = vec3<f32>(0.19,0.145,0.105);
+    if(local.y>0.75) { base=vec3<f32>(0.78,0.74,0.64); }
+    if(local.y>0.82 && abs(local.x)<0.17 && local.y<5.9) { base=vec3<f32>(0.34,0.29,0.21); }
+    let diffuse = 0.27+0.73*max(dot(normal,sun),0.0);
+    let specular = pow(max(dot(reflect(-sun,normal),view),0.0),42.0)*0.13;
+    return base*diffuse+vec3<f32>(specular);
+}
+
 fn fresnel_schlick(cos_theta: f32, f0: vec3<f32>) -> vec3<f32> {
     return f0 + (vec3<f32>(1.0) - f0) * pow(1.0 - clamp(cos_theta, 0.0, 1.0), 5.0);
 }
@@ -176,6 +216,24 @@ fn fs_main(input: VertexOut) -> @location(0) vec4<f32> {
             distance = max(0.0, (surface_y - camera_position.y) / ray.y);
             world_position = camera_position + ray * distance;
         }
+        var boat_t = 0.0;
+        var boat_hit = false;
+        for (var march = 0; march < 96; march += 1) {
+            if (boat_t > min(distance, 76.0)) { break; }
+            let boat_point = camera_position + ray * boat_t;
+            let boat_d = boat_distance(boat_point);
+            if (boat_d < 0.055) {
+                boat_hit = true;
+                break;
+            }
+            boat_t += clamp(boat_d * 0.82, 0.10, 2.8);
+        }
+        if (boat_hit && boat_t < distance) {
+            let boat_point = camera_position + ray * boat_t;
+            let n = boat_normal(boat_point);
+            let v = normalize(camera_position - boat_point);
+            color = boat_surface_color(boat_point,n,v,sun_direction);
+        } else {
         let terrain_y = island_height(world_position.xz);
         var terrain_distance = 100000.0;
         if (terrain_y > 0.2) {
@@ -210,6 +268,7 @@ fn fs_main(input: VertexOut) -> @location(0) vec4<f32> {
                     color += vec3<f32>(0.05,0.62,0.72)*glow*0.38;
                 }
             }
+        }
         }
     }
     color = color / (color + vec3<f32>(1.0));

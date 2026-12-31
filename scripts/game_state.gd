@@ -38,6 +38,7 @@ func start_new_voyage(mode: String) -> void:
 		"alive": true,
 		"inventory": {"timber": 3, "scrap": 2, "food": 3, "rope": 1},
 		"machines": {},
+		"language_knowledge": {"tavren": {"stage": 1, "known_words": ["mi", "ti", "ta", "tav"]}},
 		"days_survived": 0,
 		"kills": 0,
 		"started_at": Time.get_datetime_string_from_system()
@@ -106,6 +107,36 @@ func craft_hand_winch() -> bool:
 	inventory_changed.emit()
 	return true
 
+func learn_language_word(language_id: String, token: String) -> bool:
+	if not has_live_character() or not LanguageDB.has_language(language_id):
+		return false
+	var entry: Dictionary = LanguageDB.lookup_word(language_id, token)
+	if entry.is_empty():
+		return false
+	var knowledge: Dictionary = active_character.get("language_knowledge", {})
+	var language_record: Dictionary = knowledge.get(language_id, {"stage": 0, "known_words": []})
+	var known_words: Array = language_record.get("known_words", [])
+	if known_words.has(token):
+		return false
+	known_words.append(token)
+	language_record["known_words"] = known_words
+	language_record["stage"] = _language_stage_from_count(known_words.size())
+	knowledge[language_id] = language_record
+	active_character["language_knowledge"] = knowledge
+	_save()
+	return true
+
+func _language_stage_from_count(word_count: int) -> int:
+	if word_count >= 32:
+		return 4
+	if word_count >= 18:
+		return 3
+	if word_count >= 8:
+		return 2
+	if word_count >= 3:
+		return 1
+	return 0
+
 func record_kill() -> void:
 	if not has_live_character():
 		return
@@ -136,5 +167,7 @@ func _load_save() -> void:
 		push_warning("Ironwake save was not valid JSON; starting without an active voyage.")
 		return
 	active_character = parsed.get("active_character", {})
+	if not active_character.is_empty() and not active_character.has("language_knowledge"):
+		active_character["language_knowledge"] = {"tavren": {"stage": 1, "known_words": ["mi", "ti", "ta", "tav"]}}
 	death_archive = parsed.get("death_archive", [])
 	last_death = parsed.get("last_death", {})

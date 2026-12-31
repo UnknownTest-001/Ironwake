@@ -1,0 +1,157 @@
+{
+  "id": "keldic",
+  "display_name": "Keldic",
+  "status": "living",
+  "family": "Keldic",
+  "region": "Northern Shelf",
+  "script": "keld_notch",
+  "writing_direction": "ltr",
+  "phonology": {
+    "vowels": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+    ],
+    "consonants": [
+      "p",
+      "b",
+      "t",
+      "d",
+      "k",
+      "g",
+      "m",
+      "n",
+      "r",
+      "l",
+      "s",
+      "sh",
+      "v",
+      "h",
+      "f",
+      "w",
+      "y",
+      "ch",
+      "ng",
+      "z"
+    ],
+    "stress": "usually final syllable"
+  },
+  "grammar": {
+    "word_order": "SOV",
+    "plural": "-ir",
+    "locative": "-en",
+    "directional": "-or",
+    "genitive": "-ak",
+    "verb_endings": {
+      "present": "-a",
+      "past": "-e",
+      "future": "-u"
+    }
+  },
+  "pronouns": {
+    "an": "I",
+    "ir": "you",
+    "ur": "he/she",
+    "nar": "we",
+    "tir": "you plural",
+    "urr": "they"
+  },
+  "lexicon": {
+    "an": {
+      "class": "pronoun",
+      "meaning": "I"
+    },
+    "ir": {
+      "class": "pronoun",
+      "meaning": "you"
+    },
+    "ur": {
+      "class": "pronoun",
+      "meaning": "he/she"
+    },
+    "nar": {
+      "class": "pronoun",
+      "meaning": "we"
+    },
+    "tir": {
+      "class": "pronoun",
+      "meaning": "you plural"
+    },
+    "urr": {
+      "class": "pronoun",
+      "meaning": "they"
+    },
+    "dal": {
+      "class": "noun",
+      "meaning": "ship"
+    },
+    "vaal": {
+      "class": "noun",
+      "meaning": "water"
+    },
+    "dren": {
+      "class": "noun",
+      "meaning": "harbor"
+    },
+    "tarn": {
+      "class": "noun",
+      "meaning": "timber"
+    },
+    "karn": {
+      "class": "noun",
+      "meaning": "iron"
+    },
+    "selk": {
+      "class": "noun",
+      "meaning": "wind"
+    },
+    "kor": {
+      "class": "noun",
+      "meaning": "rock"
+    },
+    "esh": {
+      "class": "noun",
+      "meaning": "rope"
+    },
+    "kir": {
+      "class": "verb",
+      "meaning": "see"
+    },
+    "vok": {
+      "class": "verb",
+      "meaning": "build"
+    },
+    "dar": {
+      "class": "verb",
+      "meaning": "go"
+    },
+    "rem": {
+      "class": "verb",
+      "meaning": "repair"
+    }
+  },
+  "phrases": [
+    {
+      "text": "An dal kir-a.",
+      "literal": "I ship see-present",
+      "translation": "I see the ship."
+    },
+    {
+      "text": "An dren-or dar-a.",
+      "literal": "I harbor-toward go-present",
+      "translation": "I go toward the harbor."
+    },
+    {
+      "text": "Dal-ir vaal-en rem-e.",
+      "literal": "ships water-in repair-past",
+      "translation": "The ships were repaired in the water."
+    }
+  ],
+  "dialects": [
+    "Upper Shelf Keldic",
+    "Channel Keldic",
+    "Shipwright register"
+  ]
+}

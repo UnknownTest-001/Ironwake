@@ -98,10 +98,10 @@ These groups are not mutually intelligible by default. Tavren is widespread beca
 | kor | rock | esh | rope |
 
 **Valid examples**
-- `An nar kir-a.` — I see the ship.
+- `An dal kir-a.` — I see the ship.
 - `An dren-or dar-a.` — I go toward the harbor.
-- `Nar-ir vaal-en rem-e.` — The ships were repaired in the water. (Plural subject; locative place.)
-- `Tarn-ak nar.` — The ship belonging to the timber crew. (Possessive phrase.)
+- `Dal-ir vaal-en rem-e.` — The ships were repaired in the water. (Plural subject; locative place.)
+- `Tarn-ak dal.` — The ship belonging to the timber crew. (Possessive phrase.)
 
 The Keld Notch script is written left-to-right. It has 20 consonant bases and five small vowel marks. Practical writing separates words with a centered dot; carved harbor markers often omit predictable vowels.
 
@@ -178,11 +178,21 @@ The Sova syllabary has 25 common syllable signs (five vowels and twenty consonan
 - `En ber-n d-gar-n.` — We built the bridge.
 - `Tu kalen-ra v-dar-t.` — You will travel toward the town.
 
-The Reed Hand is a connected left-to-right alphabet used on paper, timber tags and workshop ledgers. Long vowels are doubled; ledger headings use separated capitals.
+The Reed Hand is a connected left-to-right alphabet used on paper, timber tags and workshop ledgers. Its 27 graphemes are a, b, d, e, f, g, h, i, j, k, l, m, n, ng, o, p, r, rr, s, sh, t, th, u, v, w, y and z. Long vowels are doubled; ledger headings use separated capitals.
 
 ## 5. Old Tavren
 
 **Status:** Extinct ancestor of modern Tavren, used in early harbor administrations and the first inter-island shipping registries.
+
+**Sound:** Five vowels /a e i o u/. Consonants /p b t d k g f v s z h m n l r w/. Final clusters are common in legal and cargo terms.
+
+**Order:** Subject–Object–Verb (SOV).
+
+**Grammar:** Subject case **-a**; possessive **-en**; direction **-ir**; location **-um**; plural **-ai**; past verb ending **-et**. Personal pronouns are **ma** I, **ta** you, **sa** he/she and **na** we.
+
+**Starter words:** **nav** ship, **mar** sea, **tor** port, **len** land, **vent** wind, **nur** water, **dor** wood, **fer** iron, **sel** sail, **ren** see, **dar** go, **var** build and **kel** repair.
+
+**Valid example:** `Ma-a nav ren-et.` — I saw the ship. The case-marked subject and object precede the verb.
 
 Old Tavren appears in:
 - Harbor toll tables.

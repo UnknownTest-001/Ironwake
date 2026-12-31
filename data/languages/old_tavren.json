@@ -1,0 +1,133 @@
+{
+  "id": "old_tavren",
+  "display_name": "Old Tavren",
+  "status": "extinct",
+  "family": "Early Tavrenic",
+  "region": "Early Tern Coast port administrations",
+  "script": "ledger_hand",
+  "writing_direction": "ltr",
+  "phonology": {
+    "vowels": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+    ],
+    "consonants": [
+      "p",
+      "b",
+      "t",
+      "d",
+      "k",
+      "g",
+      "f",
+      "v",
+      "s",
+      "z",
+      "h",
+      "m",
+      "n",
+      "l",
+      "r",
+      "w"
+    ],
+    "stress": "usually first syllable"
+  },
+  "grammar": {
+    "word_order": "SOV",
+    "subject_case": "-a",
+    "possessive": "-en",
+    "directional": "-ir",
+    "locative": "-um",
+    "plural": "-ai",
+    "past_verb_ending": "-et"
+  },
+  "pronouns": {
+    "ma": "I",
+    "ta": "you",
+    "sa": "he/she",
+    "na": "we"
+  },
+  "lexicon": {
+    "ma": {
+      "class": "pronoun",
+      "meaning": "I"
+    },
+    "ta": {
+      "class": "pronoun",
+      "meaning": "you"
+    },
+    "sa": {
+      "class": "pronoun",
+      "meaning": "he/she"
+    },
+    "na": {
+      "class": "pronoun",
+      "meaning": "we"
+    },
+    "nav": {
+      "class": "noun",
+      "meaning": "ship"
+    },
+    "mar": {
+      "class": "noun",
+      "meaning": "sea"
+    },
+    "tor": {
+      "class": "noun",
+      "meaning": "port"
+    },
+    "len": {
+      "class": "noun",
+      "meaning": "land"
+    },
+    "vent": {
+      "class": "noun",
+      "meaning": "wind"
+    },
+    "nur": {
+      "class": "noun",
+      "meaning": "water"
+    },
+    "dor": {
+      "class": "noun",
+      "meaning": "wood"
+    },
+    "fer": {
+      "class": "noun",
+      "meaning": "iron"
+    },
+    "sel": {
+      "class": "noun",
+      "meaning": "sail"
+    },
+    "ren": {
+      "class": "verb",
+      "meaning": "see"
+    },
+    "dar": {
+      "class": "verb",
+      "meaning": "go"
+    },
+    "var": {
+      "class": "verb",
+      "meaning": "build"
+    },
+    "kel": {
+      "class": "verb",
+      "meaning": "repair"
+    }
+  },
+  "phrases": [
+    {
+      "text": "Ma-a nav ren-et.",
+      "literal": "I-subject ship see-past",
+      "translation": "I saw the ship."
+    }
+  ],
+  "historical_notes": [
+    "Used on toll ledgers, boundary stones and ship registry plates.",
+    "Modern Tavren inherited several maritime roots but changed pronouns and reduced case marking."
+  ]
+}

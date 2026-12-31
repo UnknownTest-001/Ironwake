@@ -1,0 +1,39 @@
+{
+  "id": "greyhaven_port_signs",
+  "location_id": "loc_greyhaven_breakwater",
+  "entries": [
+    {
+      "key": "sign.harbor",
+      "language_id": "tavren",
+      "native": "tav",
+      "transliteration": "tav",
+      "literal": "port",
+      "translation": "Harbor"
+    },
+    {
+      "key": "sign.shipyard",
+      "language_id": "keldic",
+      "native": "dren",
+      "transliteration": "dren",
+      "literal": "harbor",
+      "translation": "Shipyard / Harbor"
+    },
+    {
+      "key": "sign.island",
+      "language_id": "sovan",
+      "native": "sela",
+      "transliteration": "sela",
+      "literal": "island",
+      "translation": "Island"
+    },
+    {
+      "key": "sign.bridge",
+      "language_id": "darsen",
+      "native": "ber",
+      "transliteration": "ber",
+      "literal": "bridge",
+      "translation": "Bridge"
+    }
+  ],
+  "notes": "Starter signage for the prototype language notebook. The English rendering is localization, not the native form."
+}

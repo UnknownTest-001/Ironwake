@@ -1,0 +1,165 @@
+{
+  "id": "darsen",
+  "display_name": "Darsen",
+  "status": "living",
+  "family": "Darsenic",
+  "region": "Inland river towns and foundries",
+  "script": "reed_hand",
+  "writing_direction": "ltr",
+  "phonology": {
+    "vowels": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+    ],
+    "long_vowels": "written doubled",
+    "consonants": [
+      "p",
+      "b",
+      "t",
+      "d",
+      "k",
+      "g",
+      "m",
+      "n",
+      "f",
+      "v",
+      "s",
+      "z",
+      "sh",
+      "h",
+      "l",
+      "r",
+      "w",
+      "y",
+      "j",
+      "th",
+      "ng",
+      "rr"
+    ]
+  },
+  "grammar": {
+    "word_order": "SOV",
+    "object": "-n",
+    "locative": "-da",
+    "directional": "-ra",
+    "source": "-ri",
+    "tense_prefix": {
+      "present": "a-",
+      "past": "d-",
+      "future": "v-"
+    },
+    "person_endings": {
+      "first_singular": "-m",
+      "second_singular": "-t",
+      "third_singular": "-s",
+      "first_plural": "-n"
+    }
+  },
+  "pronouns": {
+    "ei": "I",
+    "tu": "you",
+    "ar": "he/she",
+    "en": "we",
+    "ir": "you plural",
+    "ari": "they"
+  },
+  "lexicon": {
+    "ei": {
+      "class": "pronoun",
+      "meaning": "I"
+    },
+    "tu": {
+      "class": "pronoun",
+      "meaning": "you"
+    },
+    "ar": {
+      "class": "pronoun",
+      "meaning": "he/she"
+    },
+    "en": {
+      "class": "pronoun",
+      "meaning": "we"
+    },
+    "ir": {
+      "class": "pronoun",
+      "meaning": "you plural"
+    },
+    "ari": {
+      "class": "pronoun",
+      "meaning": "they"
+    },
+    "vei": {
+      "class": "noun",
+      "meaning": "river"
+    },
+    "kalen": {
+      "class": "noun",
+      "meaning": "town"
+    },
+    "nav": {
+      "class": "noun",
+      "meaning": "boat"
+    },
+    "ber": {
+      "class": "noun",
+      "meaning": "bridge"
+    },
+    "saen": {
+      "class": "noun",
+      "meaning": "iron"
+    },
+    "dun": {
+      "class": "noun",
+      "meaning": "water"
+    },
+    "kar": {
+      "class": "noun",
+      "meaning": "stone"
+    },
+    "os": {
+      "class": "noun",
+      "meaning": "road"
+    },
+    "sher": {
+      "class": "verb",
+      "meaning": "see"
+    },
+    "gar": {
+      "class": "verb",
+      "meaning": "build"
+    },
+    "mel": {
+      "class": "verb",
+      "meaning": "repair"
+    },
+    "dar": {
+      "class": "verb",
+      "meaning": "travel"
+    }
+  },
+  "phrases": [
+    {
+      "text": "Ei nav-n a-sher-m.",
+      "literal": "I boat-object present-see-first-person",
+      "translation": "I see the boat."
+    },
+    {
+      "text": "En ber-n d-gar-n.",
+      "literal": "we bridge-object past-build-first-plural",
+      "translation": "We built the bridge."
+    },
+    {
+      "text": "Tu kalen-ra v-dar-t.",
+      "literal": "you town-toward future-travel-second-person",
+      "translation": "You will travel toward the town."
+    }
+  ],
+  "dialects": [
+    "River Darsen",
+    "Foundry Darsen",
+    "Inland Darsen"
+  ]
+}

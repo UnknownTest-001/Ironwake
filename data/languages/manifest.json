@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "language_files": [
+    {
+      "id": "tavren",
+      "file": "tavren.json"
+    },
+    {
+      "id": "keldic",
+      "file": "keldic.json"
+    },
+    {
+      "id": "sovan",
+      "file": "sovan.json"
+    },
+    {
+      "id": "darsen",
+      "file": "darsen.json"
+    },
+    {
+      "id": "old_tavren",
+      "file": "old_tavren.json"
+    }
+  ]
+}

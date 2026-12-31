@@ -1,0 +1,198 @@
+{
+  "id": "sovan",
+  "display_name": "Sovan",
+  "status": "living",
+  "family": "Sovanic",
+  "region": "Southern island chain",
+  "script": {
+    "core_signs": 25,
+    "independent_vowels": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+    ],
+    "cv_series": [
+      "ma",
+      "me",
+      "mi",
+      "mo",
+      "mu",
+      "na",
+      "ne",
+      "ni",
+      "no",
+      "nu",
+      "pa",
+      "pe",
+      "pi",
+      "po",
+      "pu",
+      "ta",
+      "te",
+      "ti",
+      "to",
+      "tu"
+    ],
+    "extension_marks": [
+      "k-series",
+      "borrowed consonants"
+    ]
+  },
+  "writing_direction": "ltr",
+  "phonology": {
+    "vowels": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+    ],
+    "consonants": [
+      "m",
+      "n",
+      "p",
+      "t",
+      "k",
+      "s",
+      "h",
+      "l",
+      "r",
+      "v",
+      "y"
+    ],
+    "syllable_shape": [
+      "V",
+      "CV"
+    ],
+    "stress": "even rhythm; no fixed strong stress"
+  },
+  "grammar": {
+    "word_order": "VSO",
+    "completed": "do before verb",
+    "ongoing": "ri before verb",
+    "future": "sa before verb",
+    "negation": "ne before aspect marker"
+  },
+  "pronouns": {
+    "la": "I",
+    "tu": "you",
+    "ai": "he/she",
+    "na": "we",
+    "ta": "you plural",
+    "mai": "they"
+  },
+  "lexicon": {
+    "la": {
+      "class": "pronoun",
+      "meaning": "I"
+    },
+    "tu": {
+      "class": "pronoun",
+      "meaning": "you"
+    },
+    "ai": {
+      "class": "pronoun",
+      "meaning": "he/she"
+    },
+    "na": {
+      "class": "pronoun",
+      "meaning": "we"
+    },
+    "ta": {
+      "class": "pronoun",
+      "meaning": "you plural"
+    },
+    "mai": {
+      "class": "pronoun",
+      "meaning": "they"
+    },
+    "nema": {
+      "class": "noun",
+      "meaning": "ship"
+    },
+    "oro": {
+      "class": "noun",
+      "meaning": "sea"
+    },
+    "kesa": {
+      "class": "noun",
+      "meaning": "harbor"
+    },
+    "sela": {
+      "class": "noun",
+      "meaning": "island"
+    },
+    "vanu": {
+      "class": "noun",
+      "meaning": "wind"
+    },
+    "mari": {
+      "class": "noun",
+      "meaning": "water"
+    },
+    "koro": {
+      "class": "noun",
+      "meaning": "wood"
+    },
+    "fara": {
+      "class": "noun",
+      "meaning": "iron"
+    },
+    "me": {
+      "class": "verb",
+      "meaning": "see"
+    },
+    "sai": {
+      "class": "verb",
+      "meaning": "sail"
+    },
+    "tari": {
+      "class": "verb",
+      "meaning": "build"
+    },
+    "hena": {
+      "class": "verb",
+      "meaning": "repair"
+    },
+    "do": {
+      "class": "particle",
+      "meaning": "completed action"
+    },
+    "ri": {
+      "class": "particle",
+      "meaning": "ongoing action"
+    },
+    "sa": {
+      "class": "particle",
+      "meaning": "intended/future action"
+    },
+    "ne": {
+      "class": "particle",
+      "meaning": "negation"
+    }
+  },
+  "phrases": [
+    {
+      "text": "Me la oro.",
+      "literal": "see I sea",
+      "translation": "I see the sea."
+    },
+    {
+      "text": "Do tari na nema.",
+      "literal": "completed build we ship",
+      "translation": "We built a ship."
+    },
+    {
+      "text": "Sa sai tu kesa.",
+      "literal": "future sail you harbor",
+      "translation": "You will sail to the harbor."
+    },
+    {
+      "text": "Ne ri me ai nema.",
+      "literal": "not ongoing see he/she ship",
+      "translation": "He/she is not looking at the ship."
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "id": "tavren",
+  "display_name": "Tavren",
+  "status": "living",
+  "family": "Tavrenic",
+  "region": "Tern Coast and mixed port settlements",
+  "script": "common_quay",
+  "writing_direction": "ltr",
+  "phonology": {
+    "vowels": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+    ],
+    "consonants": [
+      "p",
+      "b",
+      "t",
+      "d",
+      "k",
+      "g",
+      "f",
+      "v",
+      "s",
+      "z",
+      "sh",
+      "h",
+      "m",
+      "n",
+      "l",
+      "r",
+      "w",
+      "y"
+    ],
+    "stress": "usually first syllable"
+  },
+  "grammar": {
+    "word_order": "SVO",
+    "plural": "-s",
+    "possessive": "di + owner",
+    "tense": {
+      "present": "e",
+      "past": "da",
+      "future": "va"
+    },
+    "negation": "no before tense marker"
+  },
+  "pronouns": {
+    "mi": "I",
+    "ti": "you",
+    "se": "he/she",
+    "nu": "we",
+    "vi": "you plural",
+    "sen": "they"
+  },
+  "lexicon": {
+    "mi": {
+      "class": "pronoun",
+      "meaning": "I"
+    },
+    "ti": {
+      "class": "pronoun",
+      "meaning": "you"
+    },
+    "se": {
+      "class": "pronoun",
+      "meaning": "he/she"
+    },
+    "nu": {
+      "class": "pronoun",
+      "meaning": "we"
+    },
+    "vi": {
+      "class": "pronoun",
+      "meaning": "you plural"
+    },
+    "sen": {
+      "class": "pronoun",
+      "meaning": "they"
+    },
+    "ta": {
+      "class": "noun",
+      "meaning": "ship"
+    },
+    "mer": {
+      "class": "noun",
+      "meaning": "sea"
+    },
+    "tav": {
+      "class": "noun",
+      "meaning": "port"
+    },
+    "len": {
+      "class": "noun",
+      "meaning": "land"
+    },
+    "ven": {
+      "class": "noun",
+      "meaning": "wind"
+    },
+    "nur": {
+      "class": "noun",
+      "meaning": "water"
+    },
+    "vela": {
+      "class": "noun",
+      "meaning": "sail"
+    },
+    "dor": {
+      "class": "noun",
+      "meaning": "wood"
+    },
+    "fer": {
+      "class": "noun",
+      "meaning": "iron"
+    },
+    "sol": {
+      "class": "noun",
+      "meaning": "daylight"
+    },
+    "nim": {
+      "class": "noun",
+      "meaning": "night"
+    },
+    "ren": {
+      "class": "verb",
+      "meaning": "see"
+    },
+    "dar": {
+      "class": "verb",
+      "meaning": "go"
+    },
+    "var": {
+      "class": "verb",
+      "meaning": "build"
+    },
+    "kel": {
+      "class": "verb",
+      "meaning": "repair"
+    },
+    "lis": {
+      "class": "verb",
+      "meaning": "find"
+    },
+    "e": {
+      "class": "particle",
+      "meaning": "present marker"
+    },
+    "da": {
+      "class": "particle",
+      "meaning": "past marker"
+    },
+    "va": {
+      "class": "particle",
+      "meaning": "future marker"
+    },
+    "no": {
+      "class": "particle",
+      "meaning": "negation"
+    },
+    "di": {
+      "class": "particle",
+      "meaning": "possessive linker"
+    }
+  },
+  "phrases": [
+    {
+      "text": "Mi e ren ta.",
+      "literal": "I present-see ship",
+      "translation": "I see the ship."
+    },
+    {
+      "text": "Nu da var ta.",
+      "literal": "we past-build ship",
+      "translation": "We built a ship."
+    },
+    {
+      "text": "No ti e dar tav.",
+      "literal": "not you present-go port",
+      "translation": "You are not going to the port."
+    },
+    {
+      "text": "Sen va kel ta.",
+      "literal": "they future-repair ship",
+      "translation": "They will repair the ship."
+    }
+  ],
+  "numerals": [
+    "nul",
+    "an",
+    "du",
+    "tri",
+    "kar",
+    "pen",
+    "ses",
+    "set",
+    "ok",
+    "nav",
+    "des"
+  ],
+  "dialects": [
+    "Greyhaven Dock Tavren",
+    "Registry Tavren",
+    "Outer-Coast Tavren"
+  ]
+}

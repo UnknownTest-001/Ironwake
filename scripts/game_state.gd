@@ -5,12 +5,12 @@ signal inventory_changed
 
 const SAVE_PATH := "user://ironwake_voyage.json"
 const SPAWN_SITES := [
-	{"name": "Greyhaven", "region": "The Tern Coast", "description": "A working harbor behind a weather-beaten breakwater.", "kit": "Dockhand's pack", "site_index": 0},
-	{"name": "North Cut", "region": "The Northern Shelf", "description": "A narrow channel between steep rock and cold open water.", "kit": "Cold-weather bundle", "site_index": 1},
-	{"name": "Brackwater", "region": "The Reed Flats", "description": "A low marsh port where the tide decides which roads exist.", "kit": "Marsh wader kit", "site_index": 2},
-	{"name": "Harth Quay", "region": "The Foundry Shore", "description": "A soot-darkened port built around repair yards and iron sheds.", "kit": "Mechanic's roll", "site_index": 3},
-	{"name": "Saltstrand", "region": "The Outer Dunes", "description": "A scattered settlement among salt pans, dunes and shallow bars.", "kit": "Coastal survey kit", "site_index": 4},
-	{"name": "Cinder Bay", "region": "The Coal Reach", "description": "A sheltered inlet with a small sawmill and a tired coaling pier.", "kit": "Sawmill hand kit", "site_index": 5}
+	{"name": "Greyhaven", "region": "The Tern Coast", "description": "A working harbor behind a weather-beaten breakwater.", "kit": "Dockhand's pack", "site_index": 0, "starting_inventory": {"timber": 3, "scrap": 2, "food": 3, "rope": 1}},
+	{"name": "North Cut", "region": "The Northern Shelf", "description": "A narrow channel between steep rock and cold open water.", "kit": "Cold-weather bundle", "site_index": 1, "starting_inventory": {"timber": 2, "scrap": 1, "food": 4, "rope": 2, "canvas": 1}},
+	{"name": "Brackwater", "region": "The Reed Flats", "description": "A low marsh port where the tide decides which roads exist.", "kit": "Marsh wader kit", "site_index": 2, "starting_inventory": {"timber": 2, "scrap": 2, "food": 2, "rope": 2}},
+	{"name": "Harth Quay", "region": "The Foundry Shore", "description": "A soot-darkened port built around repair yards and iron sheds.", "kit": "Mechanic's roll", "site_index": 3, "starting_inventory": {"timber": 2, "scrap": 4, "food": 2, "rope": 1}},
+	{"name": "Saltstrand", "region": "The Outer Dunes", "description": "A scattered settlement among salt pans, dunes and shallow bars.", "kit": "Coastal survey kit", "site_index": 4, "starting_inventory": {"timber": 3, "scrap": 1, "food": 3, "rope": 1, "chart": 1}},
+	{"name": "Cinder Bay", "region": "The Coal Reach", "description": "A sheltered inlet with a small sawmill and a tired coaling pier.", "kit": "Sawmill hand kit", "site_index": 5, "starting_inventory": {"timber": 4, "scrap": 2, "food": 2, "rope": 1, "coal": 2}}
 ]
 
 var active_character: Dictionary = {}
@@ -28,6 +28,7 @@ func has_live_character() -> bool:
 func start_new_voyage(mode: String) -> void:
 	var start := SPAWN_SITES[_rng.randi_range(0, SPAWN_SITES.size() - 1)].duplicate(true)
 	var stamp := int(Time.get_unix_time_from_system())
+	var starting_inventory: Dictionary = start.get("starting_inventory", {"timber": 3, "scrap": 2, "food": 3, "rope": 1}).duplicate(true)
 	active_character = {
 		"id": "%s-%s" % [stamp, _rng.randi_range(1000, 9999)],
 		"name": "New Arrival",
@@ -36,11 +37,12 @@ func start_new_voyage(mode: String) -> void:
 		"health": 100,
 		"max_health": 100,
 		"alive": true,
-		"inventory": {"timber": 3, "scrap": 2, "food": 3, "rope": 1},
+		"inventory": starting_inventory,
 		"machines": {},
 		"language_knowledge": {"tavren": {"stage": 1, "known_words": ["mi", "ti", "ta", "tav"]}},
 		"days_survived": 0,
 		"kills": 0,
+		"world_seed": _rng.randi(),
 		"started_at": Time.get_datetime_string_from_system()
 	}
 	_save()

@@ -95,6 +95,24 @@ func _show_menu(death_note: String = "") -> void:
 		archive_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		stack.add_child(archive_note)
 
+	if not GameState.death_archive.is_empty():
+		var archive_title := Label.new()
+		archive_title.text = "VOYAGE ARCHIVE  ·  %d ENDED LIVES" % GameState.death_archive.size()
+		archive_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		archive_title.add_theme_font_size_override("font_size", 12)
+		archive_title.add_theme_color_override("font_color", Color("#c5a18d"))
+		stack.add_child(archive_title)
+		var first_record := maxi(0, GameState.death_archive.size() - 3)
+		for index in range(first_record, GameState.death_archive.size()):
+			var record: Dictionary = GameState.death_archive[index]
+			var origin: Dictionary = record.get("spawn", {})
+			var archive_line := Label.new()
+			archive_line.text = "%02d  %s  —  %s" % [index + 1, str(origin.get("name", "Unknown coast")), str(record.get("cause_of_death", "Lost"))]
+			archive_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			archive_line.add_theme_font_size_override("font_size", 12)
+			archive_line.add_theme_color_override("font_color", Color("#a9b4a9"))
+			stack.add_child(archive_line)
+
 	var permadeath := Label.new()
 	permadeath.text = "PERMADEATH: when health reaches zero, that character is sealed in the voyage archive. No resurrection."
 	permadeath.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

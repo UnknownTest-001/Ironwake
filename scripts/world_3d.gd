@@ -86,7 +86,7 @@ func _physics_process(delta: float) -> void:
 
 func _interact() -> void:
 	if aboard_ship:
-		if ship.position.distance_to(Vector3(14.0, -0.8, 7.0)) < 8.0:
+		if ship.position.distance_to(Vector3(14.0, -0.95, 7.0)) < 8.0:
 			aboard_ship = false
 			player.collision_layer = 1
 			player.collision_mask = 1
@@ -188,7 +188,7 @@ func _build_structures() -> void:
 
 func _build_ship() -> void:
 	ship = Node3D.new()
-	ship.position = Vector3(19.0, -0.8, 8.0)
+	ship.position = Vector3(19.0, -0.95, 8.0)
 	add_child(ship)
 	_add_box(ship, Vector3(0.0, 0.15, 0.0), Vector3(4.5, 0.7, 1.7), Color("#554437"))
 	_add_box(ship, Vector3(0.0, 0.75, 0.0), Vector3(2.6, 0.16, 1.2), Color("#927a59"))

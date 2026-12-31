@@ -26,7 +26,7 @@ func _ready() -> void:
 	player_sprite = Sprite2D.new()
 	player_sprite.texture = load(ATLAS_PATH)
 	player_sprite.region_enabled = true
-	player_sprite.region_rect = Rect2(0, 0, 32, 32)
+	player_sprite.region_rect = Rect2(0, 0, 24, 24)
 	player_sprite.scale = Vector2(2.0, 2.0)
 	player_sprite.position = player_position
 	player_sprite.z_index = 20

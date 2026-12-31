@@ -30,9 +30,9 @@ Visual reference principles:
 
 ## 2D asset standards
 
-- Tile and character target: 32×32 logical pixels for the first prototype.
+- Tile and character target: 24×24 logical pixels for the first prototype.
 - Sprite sheet layout: 8 columns × 8 rows.
-- Atlas size: 256×256 pixels, with 32×32 cells.
+- Atlas size: 192×192 pixels, with 24×24 cells.
 - Keep silhouettes readable at 1× and 2× display scale.
 - Character animation should use consistent foot position and body pivot.
 - Do not bake shadows into every sprite; use separate shadow or lighting layers where needed.

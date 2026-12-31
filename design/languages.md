@@ -173,9 +173,9 @@ The Sova syllabary has 25 common syllable signs (five vowels and twenty consonan
 | mel | repair | dar | travel |
 
 **Valid examples**
-- `Ei nav-n a-sher-m.` — I see the boat. (The regular verb prefix is used with the lexeme **sher**; this example should be written `Ei nav-n a-sher-m`.)
+- `Ei nav-n a-sher-m.` — I see the boat. (The object suffix marks **nav**; the present prefix and first-person ending attach to **sher**.)
 - `En ber-n d-gar-n.` — We built the bridge.
-- `Tu kalen-da v-dar-t.` — You will travel to the town.
+- `Tu kalen-ra v-dar-t.` — You will travel toward the town.
 
 The Reed Hand is a connected left-to-right alphabet used on paper, timber tags and workshop ledgers. Long vowels are doubled; ledger headings use separated capitals.
 

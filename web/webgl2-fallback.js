@@ -1,4 +1,6 @@
-const canvas=document.getElementById("game-canvas");
+const oldCanvas=document.getElementById("game-canvas");
+const canvas=oldCanvas.cloneNode(false);
+oldCanvas.replaceWith(canvas);
 const overlay=document.getElementById("startup-overlay");
 const message=document.getElementById("startup-message");
 const progress=document.getElementById("startup-progress");

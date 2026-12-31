@@ -34,3 +34,71 @@ jobs:
       - name: Build the Emscripten Docker image
         run: docker build -t ironwake:ci .
 
+  windows-native:
+    runs-on: windows-2022
+    steps:
+      - name: Check out Ironwake
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install artwork dependencies and generate assets
+        shell: pwsh
+        run: |
+          python -m pip install Pillow
+          python scripts/generate_assets.py
+
+      - name: Install SDL2 from vcpkg
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $vcpkg = $env:VCPKG_INSTALLATION_ROOT
+          if (-not $vcpkg) { throw "VCPKG_INSTALLATION_ROOT is missing on the Windows runner." }
+          & "$vcpkg\vcpkg.exe" install sdl2:x64-windows
+          "IRONWAKE_VCPKG=$vcpkg" >> $env:GITHUB_ENV
+
+      - name: Download wgpu-native SDK
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $archive = Join-Path $env:RUNNER_TEMP "wgpu-windows-x86_64-msvc-release.zip"
+          $sdk = Join-Path $env:RUNNER_TEMP "wgpu-native"
+          Invoke-WebRequest -Uri "https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-windows-x86_64-msvc-release.zip" -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $sdk -Force
+          "IRONWAKE_WGPU=$sdk" >> $env:GITHUB_ENV
+
+      - name: Configure native Windows targets
+        shell: pwsh
+        run: |
+          $args = @(
+            "-S", ".", "-B", "build-win", "-A", "x64",
+            "-DCMAKE_TOOLCHAIN_FILE=$env:IRONWAKE_VCPKG\scripts\buildsystems\vcpkg.cmake",
+            "-DWGPU_NATIVE_ROOT=$env:IRONWAKE_WGPU",
+            "-DIW_BUILD_NATIVE=ON", "-DIW_BUILD_WEB=OFF", "-DIW_BUILD_TESTS=ON"
+          )
+          & cmake @args
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build native executables
+        run: cmake --build build-win --config Release --parallel
+
+      - name: Run C tests on Windows
+        run: ctest --test-dir build-win -C Release --output-on-failure
+
+      - name: Stage Windows runtime and installer inputs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path "dist/windows/assets","dist/windows/shaders" | Out-Null
+          Copy-Item "build-win/Release/game.exe" "dist/windows/game.exe"
+          Copy-Item "build-win/Release/game-2d.exe" "dist/windows/game-2d.exe"
+          Copy-Item "assets/icon.ico","assets/icon.png","assets/thumbnail.png" "dist/windows/assets/"
+          Copy-Item "shaders/*.wgsl" "dist/windows/shaders/"
+          $sdl = Get-ChildItem -Path "$env:IRONWAKE_VCPKG\installed\x64-windows\bin" -Filter SDL2.dll -Recurse | Select-Object -First 1
+          $wgpu = Get-ChildItem -Path "$env:IRONWAKE_WGPU" -Filter wgpu_native.dll -Recurse | Select-Object -First 1
+          if (-not $sdl -or -not $wgpu) { throw "Required native runtime DLL was not found." }
+          Copy-Item $sdl.FullName "dist/windows/SDL2.dll"
+          Copy-Item $wgpu.FullName "dist/windows/wgpu_native.dll"

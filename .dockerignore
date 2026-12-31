@@ -1,0 +1,10 @@
+build/
+build-web/
+dist/windows/
+.tools/
+.godot/
+.git/
+*.exe
+*.dll
+*.lib
+*.pdb

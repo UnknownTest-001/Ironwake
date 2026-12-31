@@ -1,0 +1,36 @@
+name: Ironwake CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  c-core-and-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Ironwake
+        uses: actions/checkout@v4
+
+      - name: Install C build and asset tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build gcc g++ python3-pip fonts-dejavu-core
+          python3 -m pip install --break-system-packages Pillow
+
+      - name: Generate icon and thumbnail assets
+        run: python3 scripts/generate_assets.py
+
+      - name: Configure core validation
+        run: cmake -S . -B build-check -G Ninja -DIW_BUILD_NATIVE=OFF -DIW_BUILD_WEB=OFF -DIW_BUILD_TESTS=ON
+
+      - name: Compile the shared C source set
+        run: cmake --build build-check --parallel
+
+      - name: Run deterministic C tests
+        run: ctest --test-dir build-check --output-on-failure
+
+      - name: Build the Emscripten Docker image
+        run: docker build -t ironwake:ci .
+

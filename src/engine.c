@@ -100,11 +100,11 @@ void engine_copy_render_state(float *out, int count) {
     out[4] = player_state.position.x;
     out[5] = player_state.position.y;
     out[6] = player_state.position.z;
-    out[7] = player_state.hull_integrity;
+    out[7] = player_state.pitch;
     out[8] = player_state.heading;
     out[9] = player_state.camera_yaw;
     out[10] = player_state.camera_pitch;
-    out[11] = player_state.speed;
+    out[11] = player_state.roll;
     out[12] = game_state.wave_scale;
     out[13] = game_state.time_of_day;
     out[14] = (float)game_state.collected_beacons;
@@ -136,6 +136,7 @@ int engine_get_beacons_remaining(void) { return game_beacons_remaining(&game_sta
 float engine_get_heading(void) { return player_state.heading; }
 float engine_get_time_of_day(void) { return game_state.time_of_day; }
 float engine_get_hull_integrity(void) { return player_state.hull_integrity; }
+float engine_get_speed(void) { return player_state.speed; }
 PlayerState *engine_player(void) { return &player_state; }
 GameState *engine_game(void) { return &game_state; }
 const GameConfig *engine_config(void) { return &config; }

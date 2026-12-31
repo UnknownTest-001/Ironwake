@@ -151,7 +151,16 @@ fn boat_local(world_position: vec3<f32>) -> vec3<f32> {
     let forward = vec2<f32>(sin(heading), -cos(heading));
     let right = vec2<f32>(forward.y, -forward.x);
     let delta = world_position.xz - scene.boat.xz;
-    return vec3<f32>(dot(delta,right),world_position.y-(scene.boat.y+0.16),dot(delta,forward));
+    var local = vec3<f32>(dot(delta,right),world_position.y-(scene.boat.y+0.16),dot(delta,forward));
+    let roll = scene.camera.w;
+    let pitch = scene.boat.w;
+    let cr = cos(roll);
+    let sr = sin(roll);
+    local = vec3<f32>(cr*local.x+sr*local.y,-sr*local.x+cr*local.y,local.z);
+    let cp = cos(pitch);
+    let sp = sin(pitch);
+    local = vec3<f32>(local.x,cp*local.y+sp*local.z,-sp*local.y+cp*local.z);
+    return local;
 }
 fn boat_distance(world_position: vec3<f32>) -> f32 {
     let local = boat_local(world_position);

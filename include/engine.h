@@ -16,7 +16,7 @@ typedef struct GameState GameState;
 void engine_init(void); void engine_update(float dt); void engine_render(void); void engine_shutdown(void); void engine_step(float dt);
 void engine_set_key(int key,int pressed); void engine_set_mouse(float dx,float dy); void engine_set_mode(int mode);
 void engine_copy_render_state(float *out_values,int value_count); uint8_t *engine_get_2d_framebuffer(void); int engine_get_render_state_size(void);
-int engine_get_score(void); int engine_get_beacons_remaining(void); float engine_get_heading(void); float engine_get_time_of_day(void); float engine_get_hull_integrity(void);
+int engine_get_score(void); int engine_get_beacons_remaining(void); float engine_get_heading(void); float engine_get_time_of_day(void); float engine_get_hull_integrity(void); float engine_get_speed(void);
 PlayerState *engine_player(void); GameState *engine_game(void); const GameConfig *engine_config(void);
 uint8_t *engine_get_albedo_texture(void); uint8_t *engine_get_normal_texture(void); uint8_t *engine_get_orm_texture(void); uint8_t *engine_get_height_texture(void); uint16_t *engine_get_environment_cubemap(void); int engine_get_procedural_texture_size(void); int engine_get_cubemap_face_size(void);
 #endif

@@ -11,10 +11,12 @@ static GameConfig cfg;static GameTime clock_state;static InputState input_state;
 void engine_init(void){memset(&cfg,0,sizeof(cfg));memset(&clock_state,0,sizeof(clock_state));memset(&input_state,0,sizeof(input_state));uint32_t seed=(uint32_t)time(NULL)^0x91e10da5u;cfg.world_seed=seed;cfg.viewport_width=1600;cfg.viewport_height=900;cfg.mode=GAME_MODE_3D;cfg.enable_hdr=true;cfg.enable_postprocess=true;procedural_generate(&assets,seed);game_init(&game_state,&player_state,seed);mode_2d_init();}
 void engine_update(float dt){dt=math3d_clampf(dt,0,.05f);clock_state.delta_seconds=dt;clock_state.total_seconds+=dt;clock_state.frame_index++;game_update(&game_state,&player_state,&input_state,dt,clock_state.total_seconds);input_state.mouse_dx=0;input_state.mouse_dy=0;}
 void engine_render(void){
-#ifdef IW_MODE_2D
-mode_2d_render(&game_state,&player_state,clock_state.total_seconds);
-#elif !defined(IW_WEB)
-renderer_render(&game_state,&player_state,&clock_state,&assets);
+    if(cfg.mode==GAME_MODE_2D){
+        mode_2d_render(&game_state,&player_state,clock_state.total_seconds);
+        return;
+    }
+#ifndef IW_WEB
+    renderer_render(&game_state,&player_state,&clock_state,&assets);
 #endif
 }
 void engine_step(float dt){engine_update(dt);engine_render();}

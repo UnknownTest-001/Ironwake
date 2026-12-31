@@ -153,7 +153,7 @@ fn fs_main(input: VertexOut) -> @location(0) vec4<f32> {
     let uv = input.uv;
     let aspect = resolution.x / resolution.y;
     let boat_position = scene.boat.xyz;
-    let yaw = scene.camera.y + scene.boat.w;
+    let yaw = scene.camera.x + scene.camera.y;
     let pitch = scene.camera.z;
     let forward = normalize(vec3<f32>(sin(yaw) * cos(pitch), sin(pitch), -cos(yaw) * cos(pitch)));
     let right = normalize(cross(forward, vec3<f32>(0.0, 1.0, 0.0)));

@@ -58,7 +58,7 @@ function multiplyMatrix(a,b) {
   for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)out[c*4+r]+=a[k*4+r]*b[c*4+k];
   return out;
 }
-function buildOceanGrid(segments=192,extent=900) {
+function buildOceanGrid(segments=224,extent=1400) {
   const vertices=new Float32Array((segments+1)*(segments+1)*3);
   const indices=new Uint32Array(segments*segments*6);
   let v=0;
@@ -103,7 +103,7 @@ function buildBoatMesh() {
     addQuad(out,a,b,c,d,hull);
   }
   // Timber deck, raised gunwales, cabin and bow fittings.
-  addQuad(out,[-1.8,.17,-4.0],[1.8,.17,-4.0],[1.65,.17,3.7],[-1.65,.17,3.7],[.43,.31,.17]);
+  addQuad(out,[-1.8,.17,-4.0],[-1.65,.17,3.7],[1.65,.17,3.7],[1.8,.17,-4.0],[.43,.31,.17]);
   addBox(out,0,.57,-1.25,1.42,.78,1.65,[.32,.25,.16]);
   addBox(out,0,.99,-1.25,.92,.08,.95,[.48,.39,.25]);
   addBox(out,-1.65,.45,-.2,.10,.45,7.0,[.34,.25,.15]);
@@ -214,12 +214,18 @@ async function bootWebGPU() {
     const oceanIndex=uploadBuffer(device,"ocean grid indices",ocean.indices,GPUBufferUsage.INDEX);
     const boatData=buildBoatMesh();
     const boatVertex=uploadBuffer(device,"sailing vessel hull, deck, mast and sails",boatData,GPUBufferUsage.VERTEX);
-    const beaconVertex=uploadBuffer(device,"emissive navigation beacons",new Float32Array(0),GPUBufferUsage.VERTEX);
+    const beaconVertex=device.createBuffer({label:"live emissive navigation beacons",size:10*72*9*4,usage:GPUBufferUsage.VERTEX|GPUBufferUsage.COPY_DST});
     const uniform=device.createBuffer({label:"C simulation, camera and world uniforms",size:672,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
     const bindGroupLayout=device.createBindGroupLayout({entries:[{binding:0,visibility:GPUShaderStage.VERTEX|GPUShaderStage.FRAGMENT,buffer:{type:"uniform"}}]});
     const pipelineLayout=device.createPipelineLayout({bindGroupLayouts:[bindGroupLayout]});
     const bindGroup=device.createBindGroup({layout:bindGroupLayout,entries:[{binding:0,resource:{buffer:uniform}}]});
 
+    const skyPipeline=await device.createRenderPipelineAsync({
+      label:"Atmospheric sky and sun",layout:pipelineLayout,
+      vertex:{module:shader,entryPoint:"vs_sky"},
+      fragment:{module:shader,entryPoint:"fs_sky",targets:[{format}]},
+      primitive:{topology:"triangle-list",cullMode:"none"}
+    });
     const oceanPipeline=await device.createRenderPipelineAsync({
       label:"Gerstner ocean + procedural island terrain",layout:pipelineLayout,
       vertex:{module:shader,entryPoint:"vs_ocean",buffers:[{arrayStride:12,attributes:[{shaderLocation:0,offset:0,format:"float32x3"}]}]},
@@ -256,17 +262,21 @@ async function bootWebGPU() {
 
     const uniformData=new Float32Array(168);
     const dpr=Math.min(window.devicePixelRatio||1,1.75);
+    let depthWidth=0,depthHeight=0;
     function resize() {
       const w=Math.max(1,Math.floor(canvas.clientWidth*dpr));
       const h=Math.max(1,Math.floor(canvas.clientHeight*dpr));
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-      context.configure({device,format,alphaMode:"opaque"});
-      if(depthTexture)depthTexture.destroy();
-      depthTexture=device.createTexture({label:"WebGPU scene depth",size:{width:w,height:h,depthOrArrayLayers:1},format:"depth32float",usage:GPUTextureUsage.RENDER_ATTACHMENT});
+      if(!depthTexture||depthWidth!==w||depthHeight!==h){
+        context.configure({device,format,alphaMode:"opaque"});
+        depthTexture?.destroy();
+        depthTexture=device.createTexture({label:"WebGPU scene depth",size:{width:w,height:h,depthOrArrayLayers:1},format:"depth32float",usage:GPUTextureUsage.RENDER_ATTACHMENT});
+        depthWidth=w;depthHeight=h;
+      }
     }
     resize();
     const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);
-    let previous=performance.now(),beaconBuffer=null,beaconCount=0,frames=0;
+    let previous=performance.now(),beaconCount=0,frames=0;
     progress(91,"Launching the real WebGPU ocean and boat.");
     function frame(now) {
       if(stopped)return;
@@ -295,22 +305,23 @@ async function bootWebGPU() {
         updateHud(module,state);
 
         const beaconData=buildBeaconMesh(state);
-        if(beaconBuffer)beaconBuffer.destroy();
-        beaconBuffer=uploadBuffer(device,"live beacon poles and lights",beaconData,GPUBufferUsage.VERTEX);
         beaconCount=beaconData.length/9;
+        if(beaconData.byteLength)device.queue.writeBuffer(beaconVertex,0,beaconData);
         const viewTexture=context.getCurrentTexture().createView();
         const encoder=device.createCommandEncoder({label:"Ironwake WebGPU ocean and boat frame"});
+        const skyPass=encoder.beginRenderPass({colorAttachments:[{view:viewTexture,clearValue:{r:.012,g:.025,b:.05,a:1},loadOp:"clear",storeOp:"store"}]});
+        skyPass.setBindGroup(0,bindGroup);skyPass.setPipeline(skyPipeline);skyPass.draw(3);skyPass.end();
         const pass=encoder.beginRenderPass({
-          colorAttachments:[{view:viewTexture,clearValue:{r:.012,g:.035,b:.065,a:1},loadOp:"clear",storeOp:"store"}],
+          colorAttachments:[{view:viewTexture,loadOp:"load",storeOp:"store"}],
           depthStencilAttachment:{view:depthTexture.createView(),depthClearValue:1,depthLoadOp:"clear",depthStoreOp:"store"}
         });
         pass.setBindGroup(0,bindGroup);
         pass.setPipeline(oceanPipeline);pass.setVertexBuffer(0,oceanVertex);pass.setIndexBuffer(oceanIndex,"uint32");pass.drawIndexed(ocean.indices.length);
         pass.setPipeline(boatPipeline);pass.setVertexBuffer(0,boatVertex);pass.draw(boatData.length/9);
-        if(beaconPipeline&&beaconCount){pass.setPipeline(beaconPipeline);pass.setVertexBuffer(0,beaconBuffer);pass.draw(beaconCount);}
+        if(beaconPipeline&&beaconCount){pass.setPipeline(beaconPipeline);pass.setVertexBuffer(0,beaconVertex);pass.draw(beaconCount);}
         pass.end();
         device.queue.submit([encoder.finish()]);
-        if(frames===0){overlay?.classList.add("hidden");document.body.dataset.renderer="webgpu";document.body.dataset.webgpuFrames="1";console.info("[Ironwake] WebGPU ocean and vessel renderer active.");}
+        if(frames===0){overlay?.classList.add("hidden");document.body.dataset.renderer="webgpu";document.body.dataset.webgpuFrames="1";document.querySelector(".top-status")?.replaceChildren(document.createTextNode("WEBGPU / OPEN WATER"));console.info("[Ironwake] WebGPU ocean, boat, islands and beacon renderer active.");}
         frames++;
         requestAnimationFrame(frame);
       } catch(error) {
@@ -318,7 +329,7 @@ async function bootWebGPU() {
       }
     }
     requestAnimationFrame(frame);
-    window.addEventListener("beforeunload",()=>{stopped=true;resizeObserver.disconnect();depthTexture?.destroy();beaconBuffer?.destroy();device?.destroy();module?._engine_shutdown();module?._free(statePtr);},{once:true});
+    window.addEventListener("beforeunload",()=>{stopped=true;resizeObserver.disconnect();depthTexture?.destroy();beaconVertex?.destroy();device?.destroy();module?._engine_shutdown();module?._free(statePtr);},{once:true});
   } catch(error) {
     showFatal(error?.message||String(error));
   }

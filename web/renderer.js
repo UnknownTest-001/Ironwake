@@ -335,6 +335,7 @@ async function boot3D(){
     progress(93,"Preparing instanced islands, signal beacons and sunlight shadows.");
     requestAnimationFrame(()=>overlay?.classList.add("hidden"));
     function frame(now){
+      try {
       const dt=Math.min(FRAME_SECONDS_LIMIT,Math.max(0,(now-previous)/1000));previous=now;
       module._engine_step(dt);
       module._engine_copy_render_state(statePtr,STATE_FLOATS);
@@ -375,6 +376,17 @@ async function boot3D(){
       objectsPass.end();
       device.queue.submit([encoder.finish()]);
       requestAnimationFrame(frame);
+      } catch(error) {
+        console.error("[Ironwake WebGPU frame]",error);
+        try { module._engine_shutdown(); } catch(cleanupError) { console.warn("[Ironwake WebGPU cleanup]",cleanupError); }
+        try { module._free(statePtr); } catch(cleanupError) { console.warn("[Ironwake WebGPU memory cleanup]",cleanupError); }
+        try { device.destroy(); } catch(cleanupError) { console.warn("[Ironwake WebGPU device cleanup]",cleanupError); }
+        progress(96,"WebGPU frame failed; switching to the compatibility renderer.");
+        import("/webgl2-fallback.js").catch(fallbackError=>{
+          console.error("[Ironwake compatibility renderer]",fallbackError);
+          fail("Both renderers failed: "+(fallbackError?.message||String(fallbackError)));
+        });
+      }
     }
     resize();const observer=new ResizeObserver(resize);observer.observe(canvas);
     requestAnimationFrame(frame);

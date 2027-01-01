@@ -120,6 +120,14 @@ fn island_height(xz: vec2<f32>) -> f32 {
     return height;
 }
 
+fn terrain_normal(xz: vec2<f32>) -> vec3<f32> {
+    let e = 0.6;
+    let h = island_height(xz);
+    let hx = island_height(xz + vec2<f32>(e, 0.0));
+    let hz = island_height(xz + vec2<f32>(0.0, e));
+    return normalize(vec3<f32>(h - hx, e, h - hz));
+}
+
 @vertex
 fn vs_ocean(input: OceanIn) -> SurfaceOut {
     let xz = scene.boat.xz + input.position.xz;
@@ -128,7 +136,7 @@ fn vs_ocean(input: OceanIn) -> SurfaceOut {
     let world_y = select(waves.y, land, land > waves.y);
     var output: SurfaceOut;
     output.world = vec3<f32>(xz.x, world_y, xz.y);
-    output.normal = select(wave_normal(xz, scene.motion.z, scene.motion.w), vec3<f32>(0.0, 1.0, 0.0), land > waves.y);
+    output.normal = select(wave_normal(xz, scene.motion.z, scene.motion.w), terrain_normal(xz), land > waves.y);
     output.terrain = select(0.0, land, land > waves.y);
     output.clip = scene.view_projection * vec4<f32>(output.world, 1.0);
     return output;
@@ -209,4 +217,24 @@ fn fs_boat(input: BoatOut) -> @location(0) vec4<f32> {
     let rim = pow(1.0 - max(dot(n, view), 0.0), 3.0) * 0.10;
     let lit = input.color * diffuse + vec3<f32>(specular + rim);
     return vec4<f32>(lit, 1.0);
+}
+
+
+@vertex
+fn vs_beacon(input: BoatIn) -> BoatOut {
+    var output: BoatOut;
+    output.world = input.position;
+    output.normal = normalize(input.normal);
+    output.color = input.color;
+    output.clip = scene.view_projection * vec4<f32>(input.position, 1.0);
+    return output;
+}
+
+@fragment
+fn fs_beacon(input: BoatOut) -> @location(0) vec4<f32> {
+    let n = normalize(input.normal);
+    let light = 0.35 + 0.65 * max(dot(n, normalize(scene.sun.xyz)), 0.0);
+    let pulse = 0.82 + 0.18 * sin(scene.motion.z * 3.2 + input.world.y);
+    let emission = input.color * pulse;
+    return vec4<f32>(emission + input.color * light * 0.35, 1.0);
 }

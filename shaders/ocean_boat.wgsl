@@ -9,6 +9,41 @@ struct SceneUniforms {
 };
 @group(0) @binding(0) var<uniform> scene: SceneUniforms;
 
+struct SkyOut {
+    @builtin(position) clip: vec4<f32>,
+    @location(0) uv: vec2<f32>,
+};
+@vertex
+fn vs_sky(@builtin(vertex_index) index: u32) -> SkyOut {
+    let points = array<vec2<f32>, 3>(
+        vec2<f32>(-1.0, -1.0),
+        vec2<f32>(3.0, -1.0),
+        vec2<f32>(-1.0, 3.0)
+    );
+    var output: SkyOut;
+    let p = points[index];
+    output.clip = vec4<f32>(p, 1.0, 1.0);
+    output.uv = p * 0.5 + vec2<f32>(0.5);
+    return output;
+}
+@fragment
+fn fs_sky(input: SkyOut) -> @location(0) vec4<f32> {
+    let y = 1.0 - input.uv.y;
+    let day = 0.52 + 0.48 * sin(scene.camera.w * 6.28318 - 1.1);
+    let horizon = pow(clamp(1.0 - abs(y - 0.43) * 1.85, 0.0, 1.0), 1.7);
+    let zenith = mix(vec3<f32>(0.006, 0.018, 0.045), vec3<f32>(0.10, 0.29, 0.46), day);
+    let haze = mix(vec3<f32>(0.11, 0.15, 0.18), vec3<f32>(0.78, 0.57, 0.39), day);
+    var color = mix(zenith, haze, horizon);
+    let sun_position = vec2<f32>(0.72 + 0.035 * sin(scene.motion.z * 0.018), 0.34);
+    let distance_to_sun = length(input.uv - sun_position);
+    let glow = exp(-distance_to_sun * 18.0) * 0.42;
+    let disc = 1.0 - smoothstep(0.012, 0.022, distance_to_sun);
+    color += vec3<f32>(1.0, 0.69, 0.39) * (glow + disc * 2.0);
+    let mapped = color / (color + vec3<f32>(1.0));
+    return vec4<f32>(pow(max(mapped, vec3<f32>(0.0)), vec3<f32>(1.0/2.2)), 1.0);
+}
+
+
 struct OceanIn { @location(0) position: vec3<f32>, };
 struct BoatIn {
     @location(0) position: vec3<f32>,

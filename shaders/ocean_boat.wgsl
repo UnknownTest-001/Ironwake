@@ -2,8 +2,8 @@ struct SceneUniforms {
     view_projection: mat4x4<f32>,
     boat: vec4<f32>,          // world position xyz, heading
     motion: vec4<f32>,        // pitch, roll, simulation time, wave scale
-    camera: vec4<f32>,        // camera yaw, camera pitch, time of day, wind
-    sun: vec4<f32>,           // direction xyz, intensity
+    camera: vec4<f32>,        // camera world position xyz, time of day
+    sun: vec4<f32>,           // direction xyz, wind strength
     islands: array<vec4<f32>, 24>, // x, z, radius, peak height
     beacons: array<vec4<f32>, 10>, // x, y, z, active
 };
@@ -19,6 +19,7 @@ struct SurfaceOut {
     @builtin(position) clip: vec4<f32>,
     @location(0) world: vec3<f32>,
     @location(1) normal: vec3<f32>,
+    @location(2) terrain: f32,
 };
 struct BoatOut {
     @builtin(position) clip: vec4<f32>,
@@ -93,6 +94,7 @@ fn vs_ocean(input: OceanIn) -> SurfaceOut {
     var output: SurfaceOut;
     output.world = vec3<f32>(xz.x, world_y, xz.y);
     output.normal = select(wave_normal(xz, scene.motion.z, scene.motion.w), vec3<f32>(0.0, 1.0, 0.0), land > waves.y);
+    output.terrain = select(0.0, land, land > waves.y);
     output.clip = scene.view_projection * vec4<f32>(output.world, 1.0);
     return output;
 }
@@ -101,7 +103,7 @@ fn sky_color(direction: vec3<f32>) -> vec3<f32> {
     let sun_dir = normalize(scene.sun.xyz);
     let sun = pow(max(dot(normalize(direction), sun_dir), 0.0), 420.0);
     let horizon = pow(1.0 - abs(direction.y), 2.0);
-    let day = 0.52 + 0.48 * sin(scene.camera.z * 6.28318 - 1.1);
+    let day = 0.52 + 0.48 * sin(scene.camera.w * 6.28318 - 1.1);
     let zenith = mix(vec3<f32>(0.012, 0.035, 0.075), vec3<f32>(0.12, 0.34, 0.52), day);
     let horizon_color = mix(vec3<f32>(0.12, 0.17, 0.19), vec3<f32>(0.76, 0.64, 0.47), day);
     return mix(zenith, horizon_color, horizon) + vec3<f32>(1.0, 0.72, 0.42) * sun * 2.4;
@@ -109,15 +111,15 @@ fn sky_color(direction: vec3<f32>) -> vec3<f32> {
 
 @fragment
 fn fs_ocean(input: SurfaceOut) -> @location(0) vec4<f32> {
-    if (island_height(input.world.xz) > input.world.y + 0.02) {
-        let land = island_height(input.world.xz);
+    if (input.terrain > 0.02) {
+        let land = input.terrain;
         let slope = clamp(land / 30.0, 0.0, 1.0);
         let rock = mix(vec3<f32>(0.20, 0.23, 0.20), vec3<f32>(0.43, 0.39, 0.31), slope);
         let light = 0.32 + 0.68 * max(dot(normalize(input.normal), normalize(scene.sun.xyz)), 0.0);
         return vec4<f32>(rock * light, 1.0);
     }
     let n = normalize(input.normal);
-    let view = normalize(scene.boat.xyz + vec3<f32>(0.0, 9.0, 24.0) - input.world);
+    let view = normalize(scene.camera.xyz - input.world);
     let fresnel = 0.02 + 0.98 * pow(1.0 - max(dot(n, view), 0.0), 5.0);
     let reflection = sky_color(reflect(-view, n));
     let deep = vec3<f32>(0.006, 0.045, 0.065);
@@ -127,7 +129,7 @@ fn fs_ocean(input: SurfaceOut) -> @location(0) vec4<f32> {
     color = mix(color, reflection, fresnel * 0.72);
     let sun_spec = pow(max(dot(reflect(-normalize(scene.sun.xyz), n), view), 0.0), 180.0);
     color += vec3<f32>(1.0, 0.82, 0.61) * sun_spec * 1.8;
-    let crest = smoothstep(0.74, 0.93, 1.0 - n.y + scene.camera.w * 0.12);
+    let crest = smoothstep(0.74, 0.93, 1.0 - n.y + scene.sun.w * 0.12);
     color = mix(color, vec3<f32>(0.66, 0.79, 0.77), crest * 0.28);
     let mapped = color / (color + vec3<f32>(1.0));
     return vec4<f32>(pow(max(mapped, vec3<f32>(0.0)), vec3<f32>(1.0/2.2)), 1.0);

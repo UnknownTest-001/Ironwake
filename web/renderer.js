@@ -118,13 +118,23 @@ function buildBoatMesh() {
   addBox(out,0,.32,5.05,.30,.25,.28,[.58,.42,.23]);
   return new Float32Array(out);
 }
+function waveHeightAt(x,z,time,scale) {
+  const wavelengths=[68,42,26,16,9.5,5.8,3.5,2.1],amplitudes=[1.05,.72,.49,.32,.21,.14,.085,.052];
+  let height=0;
+  for(let i=0;i<8;i++){
+    const angle=.38+i*.79+.12*Math.sin(i*9.17),dx=Math.cos(angle),dz=Math.sin(angle),k=Math.PI*2/wavelengths[i];
+    const phase=k*(dx*x+dz*z)-Math.sqrt(9.81*k)*(.62+.08*i)*time;
+    height+=amplitudes[i]*scale*Math.sin(phase);
+  }
+  return height;
+}
 function buildBeaconMesh(state) {
   const out=[];
   for(let i=0;i<10;i++) {
     const b=112+i*4;
     if(state[b+3]<.5)continue;
     const x=state[b],z=state[b+2];
-    const base=0.15;
+    const base=waveHeightAt(x,z,state[2],state[12])+0.15;
     const sides=8,r=.16,height=4.8;
     for(let j=0;j<sides;j++) {
       const a=j/sides*Math.PI*2,c=(j+1)/sides*Math.PI*2;

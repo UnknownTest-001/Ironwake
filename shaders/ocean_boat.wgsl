@@ -166,7 +166,7 @@ fn vs_boat(input: BoatIn) -> BoatOut {
 @fragment
 fn fs_boat(input: BoatOut) -> @location(0) vec4<f32> {
     let n = normalize(input.normal);
-    let view = normalize(scene.boat.xyz + vec3<f32>(0.0, 9.0, 24.0) - input.world);
+    let view = normalize(scene.camera.xyz - input.world);
     let light = normalize(scene.sun.xyz);
     let diffuse = 0.26 + 0.74 * max(dot(n, light), 0.0);
     let half_vector = normalize(light + view);

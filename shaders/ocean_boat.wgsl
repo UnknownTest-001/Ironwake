@@ -135,7 +135,7 @@ fn vs_ocean(input: OceanIn) -> SurfaceOut {
     let land = island_height(xz);
     let world_y = select(waves.y, land, land > waves.y);
     var output: SurfaceOut;
-    output.world = vec3<f32>(xz.x, world_y, xz.y);
+    output.world = vec3<f32>(select(xz.x + waves.x, xz.x, land > waves.y), world_y, select(xz.y + waves.z, xz.y, land > waves.y));
     output.normal = select(wave_normal(xz, scene.motion.z, scene.motion.w), terrain_normal(xz), land > waves.y);
     output.terrain = select(0.0, land, land > waves.y);
     output.clip = scene.view_projection * vec4<f32>(output.world, 1.0);
@@ -196,7 +196,7 @@ fn vs_boat(input: BoatIn) -> BoatOut {
     let heading = scene.boat.w;
     let right = vec3<f32>(cos(heading), 0.0, sin(heading));
     let forward = vec3<f32>(sin(heading), 0.0, -cos(heading));
-    let world = scene.boat.xyz + right*p.x + vec3<f32>(0.0, p.y, 0.0) + forward*p.z;
+    let world = scene.boat.xyz + right*p.x + vec3<f32>(0.0, p.y - 0.70, 0.0) + forward*p.z;
     let world_normal = normalize(right*n.x + vec3<f32>(0.0, n.y, 0.0) + forward*n.z);
     var output: BoatOut;
     output.world = world;

@@ -331,7 +331,16 @@ async function bootWebGPU() {
         if(beaconPipeline&&beaconCount){pass.setPipeline(beaconPipeline);pass.setVertexBuffer(0,beaconVertex);pass.draw(beaconCount);}
         pass.end();
         device.queue.submit([encoder.finish()]);
-        if(frames===0){overlay?.classList.add("hidden");document.body.dataset.renderer="webgpu";document.body.dataset.webgpuFrames="1";document.querySelector(".top-status")?.replaceChildren(document.createTextNode("WEBGPU / OPEN WATER"));console.info("[Ironwake] WebGPU ocean, boat, islands and beacon renderer active.");}
+        if(frames===0){
+          device.queue.onSubmittedWorkDone().then(()=>{
+            if(stopped)return;
+            overlay?.classList.add("hidden");
+            document.body.dataset.renderer="webgpu";
+            document.body.dataset.webgpuFrames="1";
+            document.querySelector(".top-status")?.replaceChildren(document.createTextNode("WEBGPU / OPEN WATER"));
+            console.info("[Ironwake] WebGPU frame completed: ocean, boat, islands and beacons are rendering.");
+          }).catch(error=>showFatal("WebGPU frame submission failed: "+(error?.message||String(error))));
+        }
         frames++;
         requestAnimationFrame(frame);
       } catch(error) {

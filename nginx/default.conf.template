@@ -13,20 +13,21 @@ server {
 
     location = /healthz {
         default_type text/plain;
-        return 200 "ok\n";
+        return 200 "ok\\n";
     }
     location = /3d/ { try_files /3d.html =404; }
     location = /2d/ { try_files /2d.html =404; }
+
     location ~* \.wasm$ {
         default_type application/wasm;
-        add_header Cache-Control "public, max-age=3600";
+        add_header Cache-Control "public, max-age=3600" always;
         try_files $uri =404;
     }
-    location ~* \.(wgsl|js|css|png|ico|svg)$ {
+    location ~* \.(wgsl|js)$ {
         add_header Cache-Control "no-cache, must-revalidate" always;
         try_files $uri =404;
     }
-    location ~* \\.\\(css|png|ico|svg\\)$ {
+    location ~* \.(css|png|ico|svg)$ {
         add_header Cache-Control "public, max-age=3600" always;
         try_files $uri =404;
     }

@@ -13,7 +13,7 @@ server {
 
     location = /healthz {
         default_type text/plain;
-        return 200 "ok\\n";
+        return 200 "ok\n";
     }
     location = /3d/ { try_files /3d.html =404; }
     location = /2d/ { try_files /2d.html =404; }

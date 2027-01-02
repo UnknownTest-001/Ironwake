@@ -158,7 +158,7 @@ function uploadBuffer(device,label,data,usage) {
   return buffer;
 }
 async function loadShader(device) {
-  const response=await fetch("/shaders/ocean_boat.wgsl",{cache:"no-cache"});
+  const response=await fetch("/shaders/ocean_boat.wgsl?v=webgpu-ocean-1",{cache:"no-store"});
   if(!response.ok)throw new Error("Ocean/boat WGSL returned HTTP "+response.status);
   const shader=device.createShaderModule({label:"Ironwake ocean and vessel WGSL",code:await response.text()});
   const info=await shader.getCompilationInfo();

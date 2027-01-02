@@ -8,6 +8,7 @@ server {
     add_header Cross-Origin-Embedder-Policy "require-corp" always;
     add_header Cross-Origin-Resource-Policy "same-origin" always;
     add_header X-Content-Type-Options "nosniff" always;
+    add_header Cache-Control "no-cache, must-revalidate" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 
     location = /healthz {
@@ -22,7 +23,11 @@ server {
         try_files $uri =404;
     }
     location ~* \.(wgsl|js|css|png|ico|svg)$ {
-        add_header Cache-Control "public, max-age=3600";
+        add_header Cache-Control "no-cache, must-revalidate" always;
+        try_files $uri =404;
+    }
+    location ~* \\.\\(css|png|ico|svg\\)$ {
+        add_header Cache-Control "public, max-age=3600" always;
         try_files $uri =404;
     }
     location / { try_files $uri $uri/ =404; }

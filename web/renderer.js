@@ -205,10 +205,13 @@ async function bootWebGPU() {
     if(!statePtr)throw new Error("Could not allocate C simulation state.");
     setInputs(module);
 
-    progress(18,"Requesting a hardware WebGPU adapter.");
+    progress(18,"Requesting a WebGPU adapter.");
     if(!navigator.gpu)throw new Error("navigator.gpu is unavailable. This browser/device does not expose WebGPU.");
-    const adapter=await navigator.gpu.requestAdapter({powerPreference:"high-performance"});
-    if(!adapter)throw new Error("No WebGPU adapter was returned.");
+    let adapter=await navigator.gpu.requestAdapter({powerPreference:"high-performance"});
+    if(!adapter)adapter=await navigator.gpu.requestAdapter({powerPreference:"low-power"});
+    if(!adapter)adapter=await navigator.gpu.requestAdapter();
+    if(!adapter)adapter=await navigator.gpu.requestAdapter({forceFallbackAdapter:true});
+    if(!adapter)throw new Error("No WebGPU adapter was returned by the high-performance, low-power, default, or software-fallback requests.");
     device=await adapter.requestDevice();
     device.addEventListener("uncapturederror",event=>showFatal(event.error?.message||"Uncaptured WebGPU validation error."));
     device.lost.then(info=>{if(!stopped)showFatal("WebGPU device lost: "+(info.message||info.reason));});
